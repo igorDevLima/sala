@@ -14,7 +14,7 @@ export default {
   subtitle: 'Atividade X • Categoria',
   title: 'Título da Nova Atividade',
   accent: 'accent', // Opções: 'accent' | 'emerald' | 'amber' | 'purple' | 'rose'
-  icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+  icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
     <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
   </svg>`,
 
@@ -28,11 +28,12 @@ export default {
 
   mount(container, ctx) {
     container.innerHTML = `
-      <div class="space-y-4">
-        <h2 class="text-2xl font-extrabold text-ink">Título da Nova Atividade</h2>
-        <p class="text-ink-muted">Construa aqui a interface interativa usando os tokens de tema.</p>
-        <button type="button" data-action="complete"
-          class="touch-btn px-6 py-3 rounded-xl bg-accent text-white font-bold">
+      <div class="space-y-5">
+        <div class="border-b border-line-subtle pb-4 space-y-0.5">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ink tracking-tight">Título da Nova Atividade</h2>
+          <p class="text-ink-muted text-sm">Construa aqui a interface interativa usando os tokens de tema e classes .si-*.</p>
+        </div>
+        <button type="button" data-action="complete" class="touch-btn si-btn si-btn-primary si-btn-lg">
           Marcar desafio 1 como concluído
         </button>
       </div>

@@ -1,4 +1,4 @@
-import { escapeHtml } from '../../../../core/utils.js';
+import { escapeHtml, UI_ICONS } from '../../../../core/utils.js';
 import { highlightPython } from '../../utils.js';
 import { FACTORY_CLASSES, FACTORY_MISSIONS } from './data.js';
 
@@ -21,57 +21,62 @@ export function mountClassesFactory(container, ctx) {
 
   container.innerHTML = `
     <div class="space-y-5">
-      <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4 space-y-3">
+      <div class="si-subpanel p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-sm font-extrabold uppercase tracking-wider text-accent-light">
-            🎯 Missões da Fábrica de Objetos
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent-light">
+            Missões da fábrica de objetos
           </div>
-          <button type="button" data-action="reset-factory"
-            class="touch-btn px-4 py-2 rounded-xl bg-surface hover:opacity-90 border border-line-strong text-ink font-bold text-xs sm:text-sm">
-            ↺ Limpar Memória
+          <button type="button" data-action="reset-factory" class="touch-btn si-btn si-btn-secondary">
+            ${UI_ICONS.reset}
+            <span>Limpar memória</span>
           </button>
         </div>
-        <div data-role="missions" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        <div data-role="missions" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-5 space-y-4">
-          <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4 space-y-3">
-            <div class="text-sm font-bold text-ink-2">1. Selecione o Molde (Classe Python):</div>
+          <div class="si-subpanel p-4 space-y-2.5">
+            <div class="text-sm font-semibold text-ink">1. Selecione o molde (Classe Python)</div>
             <div data-role="class-tabs" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2"></div>
           </div>
 
-          <div class="bg-code border-2 border-line-subtle rounded-2xl overflow-hidden">
-            <div class="bg-surface-2 px-4 py-2 border-b border-line-subtle font-mono text-xs text-ink-2 font-bold">
-              molde_classe.py
+          <div class="si-code-shell">
+            <div class="si-code-bar">
+              <div class="flex items-center gap-2">
+                ${UI_ICONS.fileCode}
+                <span class="font-mono text-xs text-slate-200 font-semibold">molde_classe.py</span>
+              </div>
             </div>
             <pre data-role="class-code" class="p-4 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto"></pre>
           </div>
 
-          <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4 space-y-3">
-            <div class="text-sm font-bold text-ink-2">2. Argumentos do <code class="font-mono text-accent-light">__init__</code>:</div>
+          <div class="si-subpanel p-4 space-y-3">
+            <div class="text-sm font-semibold text-ink">2. Argumentos do <code class="font-mono text-accent-light">__init__</code></div>
             <div data-role="param-controls" class="space-y-3"></div>
-            <div data-role="inst-preview" class="bg-code border border-line-subtle rounded-xl px-3 py-2 font-mono text-xs sm:text-sm"></div>
-            <button type="button" data-action="instantiate"
-              class="touch-btn w-full px-5 py-3.5 rounded-2xl bg-accent hover:bg-accent-dark text-white font-extrabold text-base shadow-lg shadow-accent/25">
-              ⚡ Instanciar Objeto em Memória
+            <div data-role="inst-preview" class="bg-code border border-line-subtle rounded-lg px-3 py-2 font-mono text-xs sm:text-sm"></div>
+            <button type="button" data-action="instantiate" class="touch-btn si-btn si-btn-primary si-btn-lg w-full">
+              ${UI_ICONS.play}
+              <span>Instanciar objeto em memória</span>
             </button>
           </div>
         </div>
 
         <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-center justify-between">
-            <div class="text-sm font-bold text-ink-2 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              Objetos Instanciados na Memória (<span data-role="obj-count">0</span>/4)
+          <div class="flex items-center justify-between px-1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+              Objetos na memória (<span data-role="obj-count" class="tabular-nums">0</span>/4)
             </div>
           </div>
 
-          <div data-role="objects-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          <div data-role="objects-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
 
-          <div class="bg-code border-2 border-line-subtle rounded-2xl p-4 font-mono text-xs sm:text-sm space-y-1.5">
-            <div class="text-slate-400 text-[11px] uppercase tracking-wider font-bold">Console Interativo Python</div>
-            <div data-role="console-logs" class="space-y-1 max-h-40 overflow-y-auto"></div>
+          <div class="si-code-shell">
+            <div class="si-code-bar">
+              <span class="font-mono text-xs text-slate-300 font-semibold">Console Python</span>
+            </div>
+            <div data-role="console-logs" class="p-3.5 font-mono text-xs sm:text-sm space-y-1 max-h-40 overflow-y-auto"></div>
           </div>
         </div>
       </div>
@@ -90,7 +95,7 @@ export function mountClassesFactory(container, ctx) {
       if (!ctx.state.isCompleted(POO_CLASSES_FACTORY_BUCKET, m.id) && m.check(instances)) {
         ctx.state.markCompleted(POO_CLASSES_FACTORY_BUCKET, m.id);
         newlyCompleted = true;
-        ctx.showToast(`🎉 ${m.title} concluída!`, 'success');
+        ctx.showToast(`${m.title} concluída!`, 'success');
       }
     });
     if (newlyCompleted) ctx.notifyProgress();
@@ -103,11 +108,12 @@ export function mountClassesFactory(container, ctx) {
     el('missions').innerHTML = FACTORY_MISSIONS.map((m) => {
       const done = ctx.state.isCompleted(POO_CLASSES_FACTORY_BUCKET, m.id);
       return `
-        <div class="p-3 rounded-xl border-2 ${
-          done ? 'bg-emerald-500/15 border-emerald-500/50' : 'bg-surface border-line-subtle'
+        <div class="p-3 rounded-xl border ${
+          done ? 'bg-status-success/10 border-status-success/40' : 'bg-surface border-line-subtle'
         }">
-          <div class="text-xs font-extrabold ${done ? 'text-emerald-500' : 'text-ink'} mb-1">
-            ${done ? '✅ ' : '⬜ '}${escapeHtml(m.title)}
+          <div class="text-xs font-bold flex items-center gap-1.5 ${done ? 'text-status-success-ink' : 'text-ink'} mb-1">
+            ${done ? UI_ICONS.check : '<span class="w-3.5 h-3.5 rounded border border-line-strong inline-block shrink-0"></span>'}
+            <span>${escapeHtml(m.title)}</span>
           </div>
           <p class="text-xs text-ink-2 leading-relaxed">${escapeHtml(m.desc)}</p>
         </div>
@@ -118,12 +124,12 @@ export function mountClassesFactory(container, ctx) {
       const active = c.id === selectedClassId;
       return `
         <button type="button" data-select-class="${c.id}"
-          class="touch-btn px-4 py-2.5 rounded-xl border-2 text-left flex items-center justify-between gap-2 font-bold text-sm ${
+          class="touch-btn px-3.5 py-2 rounded-lg border text-left flex items-center justify-between gap-2 font-semibold text-sm ${
             active
-              ? 'bg-accent text-white border-accent-light shadow'
+              ? 'bg-accent text-white border-accent'
               : 'bg-surface border-line-subtle text-ink-2 hover:border-line-strong'
           }">
-          <span>${c.icon} <span class="font-mono">${escapeHtml(c.className)}</span></span>
+          <span class="font-mono">${escapeHtml(c.className)}</span>
           <span class="text-xs opacity-80">${escapeHtml(c.badge)}</span>
         </button>
       `;
@@ -135,16 +141,16 @@ export function mountClassesFactory(container, ctx) {
       .map(
         (field) => `
       <div class="space-y-1.5">
-        <div class="text-xs font-mono font-bold text-ink-2">${escapeHtml(field.label)}:</div>
-        <div class="flex flex-wrap gap-2">
+        <div class="text-xs font-mono font-semibold text-ink-2">${escapeHtml(field.label)}:</div>
+        <div class="flex flex-wrap gap-1.5">
           ${field.options
             .map((opt) => {
               const selected = paramSelections[field.key] === opt;
               return `
                 <button type="button" data-param-key="${field.key}" data-param-val="${escapeHtml(opt)}"
-                  class="touch-btn px-3 py-1.5 rounded-xl font-mono text-xs sm:text-sm font-bold border-2 ${
+                  class="touch-btn px-3 py-1.5 rounded-lg font-mono text-xs sm:text-sm font-semibold border ${
                     selected
-                      ? 'bg-accent text-white border-accent-light'
+                      ? 'bg-accent text-white border-accent'
                       : 'bg-surface border-line-subtle text-ink-2 hover:border-line-strong'
                   }">
                   ${escapeHtml(opt)}
@@ -164,8 +170,8 @@ export function mountClassesFactory(container, ctx) {
 
     if (instances.length === 0) {
       el('objects-grid').innerHTML = `
-        <div class="sm:col-span-2 bg-surface-2/40 border-2 border-dashed border-line-strong rounded-2xl p-8 text-center text-ink-muted">
-          Nenhum objeto instanciado ainda. Clique em <strong>"Instanciar Objeto em Memória"</strong> para criar sua primeira instância!
+        <div class="sm:col-span-2 bg-surface-2/40 border border-dashed border-line-strong rounded-xl p-8 text-center text-sm text-ink-muted">
+          Nenhum objeto instanciado. Clique em <strong class="text-ink">Instanciar objeto em memória</strong> para criar a primeira instância.
         </div>
       `;
     } else {
@@ -175,9 +181,9 @@ export function mountClassesFactory(container, ctx) {
           const dictEntries = Object.entries(inst.state)
             .map(
               ([k, v]) => `
-            <div class="flex items-center justify-between gap-2 bg-code px-3 py-1.5 rounded-lg font-mono text-xs">
+            <div class="flex items-center justify-between gap-2 bg-code px-3 py-1.5 rounded-md font-mono text-xs">
               <span class="text-slate-400">self.${escapeHtml(k)}</span>
-              <span class="text-emerald-300 font-bold">${escapeHtml(JSON.stringify(v))}</span>
+              <span class="text-emerald-300 font-semibold">${escapeHtml(JSON.stringify(v))}</span>
             </div>
           `
             )
@@ -187,7 +193,7 @@ export function mountClassesFactory(container, ctx) {
             .map(
               (m) => `
             <button type="button" data-call-inst="${inst.id}" data-call-method="${m.id}"
-              class="touch-btn px-3 py-2 rounded-xl border-2 font-mono font-bold text-xs ${m.cls}">
+              class="touch-btn px-3 py-1.5 rounded-lg border font-mono font-semibold text-xs ${m.cls}">
               ${escapeHtml(m.label)}
             </button>
           `
@@ -195,19 +201,19 @@ export function mountClassesFactory(container, ctx) {
             .join('');
 
           return `
-            <div class="bg-surface border-2 border-line-strong rounded-2xl p-4 space-y-3 shadow-md fade-in">
+            <div class="bg-surface border border-line-strong rounded-xl p-4 space-y-3 fade-in" style="box-shadow: var(--shadow-sm);">
               <div class="flex items-center justify-between gap-2 border-b border-line-subtle pb-2">
                 <div>
-                  <div class="font-mono font-extrabold text-base text-accent-light">${escapeHtml(inst.varName)}</div>
-                  <div class="text-xs font-mono text-ink-muted">${def.icon} ${escapeHtml(def.className)} • ${inst.memAddr}</div>
+                  <div class="font-mono font-bold text-sm sm:text-base text-accent-light">${escapeHtml(inst.varName)}</div>
+                  <div class="text-xs font-mono text-ink-muted">${escapeHtml(def.className)} • ${inst.memAddr}</div>
                 </div>
                 <button type="button" data-remove-inst="${inst.id}"
-                  class="px-2.5 py-1 rounded-lg bg-surface-2 text-ink-muted hover:text-rose-400 text-xs font-bold">
+                  class="px-2.5 py-1 rounded-md bg-surface-2 text-ink-muted hover:text-status-error-ink text-xs font-mono font-semibold border border-line-subtle">
                   del
                 </button>
               </div>
               <div class="space-y-1.5">${dictEntries}</div>
-              <div class="pt-1 flex flex-wrap gap-2">${methodBtns}</div>
+              <div class="pt-1 flex flex-wrap gap-1.5">${methodBtns}</div>
             </div>
           `;
         })
@@ -239,7 +245,7 @@ export function mountClassesFactory(container, ctx) {
 
     if (btn.dataset.action === 'instantiate') {
       if (instances.length >= 4) {
-        ctx.showToast('Limite de 4 objetos simultâneos na lousa! Remova um com "del" para criar outro.', 'warn');
+        ctx.showToast('Limite de 4 objetos simultâneos atingido. Remova um com "del" para criar outro.', 'warn');
         return;
       }
       const cls = getActiveClass();

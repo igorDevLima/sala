@@ -1,4 +1,4 @@
-import { escapeHtml } from '../../../../core/utils.js';
+import { escapeHtml, UI_ICONS } from '../../../../core/utils.js';
 import { highlightPython, renderStepButtons } from '../../utils.js';
 import { HERANCA_INSPECTOR_QUIZ } from './data.js';
 
@@ -11,43 +11,46 @@ export function mountHerancaInspector(container, ctx) {
   container.innerHTML = `
     <div class="space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div data-role="steps" class="flex flex-wrap items-center gap-2"></div>
-        <button type="button" data-action="answer"
-          class="touch-btn px-4 py-2 rounded-xl bg-surface-2 hover:opacity-90 border border-amber-500/40 text-amber-500 font-bold text-sm">
-          Gabarito (Professor)
+        <div data-role="steps" class="flex flex-wrap items-center gap-1.5"></div>
+        <button type="button" data-action="answer" class="touch-btn si-btn si-btn-teacher">
+          ${UI_ICONS.teacher}
+          <span>Gabarito</span>
         </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-5 space-y-4">
-          <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4 space-y-3">
-            <div data-role="badge" class="text-xs font-bold uppercase tracking-wider text-amber-500"></div>
-            <h3 data-role="title" class="text-lg font-extrabold text-ink"></h3>
-            <div class="text-xs font-bold uppercase tracking-wider text-ink-muted">Hierarquia de Classes:</div>
-            <div data-role="diagram" class="space-y-2"></div>
+          <div class="si-subpanel p-4 space-y-3">
+            <div data-role="badge" class="text-xs font-semibold uppercase tracking-wider text-status-warn-ink"></div>
+            <h3 data-role="title" class="font-display text-lg font-bold text-ink"></h3>
+            <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Hierarquia de classes</div>
+            <div data-role="diagram" class="space-y-1.5"></div>
           </div>
 
-          <div class="bg-code border-2 border-line-subtle rounded-2xl overflow-hidden">
-            <div class="bg-surface-2 px-4 py-2 border-b border-line-subtle font-mono text-xs text-ink-2 font-bold">
-              mro_teste.py
+          <div class="si-code-shell">
+            <div class="si-code-bar">
+              <div class="flex items-center gap-2">
+                ${UI_ICONS.fileCode}
+                <span class="font-mono text-xs text-slate-200 font-semibold">mro_teste.py</span>
+              </div>
             </div>
-            <pre data-role="code" class="p-4 font-mono text-sm sm:text-base overflow-x-auto"></pre>
+            <pre data-role="code" class="p-4 font-mono text-sm sm:text-[15px] overflow-x-auto"></pre>
           </div>
         </div>
 
         <div class="lg:col-span-7 space-y-4">
-          <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-5">
-            <div class="text-xs font-bold uppercase tracking-wider text-amber-500 mb-1">Preveja o Comportamento do Python</div>
-            <p data-role="question" class="text-lg sm:text-xl font-bold text-ink leading-relaxed"></p>
+          <div class="si-subpanel p-5 space-y-1.5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-status-warn-ink">Preveja o comportamento do Python</div>
+            <p data-role="question" class="text-base sm:text-lg font-bold text-ink leading-relaxed"></p>
           </div>
 
-          <div data-role="options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div data-role="options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
-          <div data-role="feedback" class="hidden rounded-2xl p-4 border-2 space-y-3">
-            <div data-role="feedback-text" class="text-sm sm:text-base font-medium"></div>
-            <button type="button" data-action="next"
-              class="hidden touch-btn px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-base">
-              Próxima Análise →
+          <div data-role="feedback" class="hidden si-feedback space-y-3">
+            <div data-role="feedback-text"></div>
+            <button type="button" data-action="next" class="hidden touch-btn si-btn si-btn-primary si-btn-lg">
+              <span>Próxima análise</span>
+              ${UI_ICONS.arrowRight}
             </button>
           </div>
         </div>
@@ -74,11 +77,11 @@ export function mountHerancaInspector(container, ctx) {
       .map((node, i) => {
         const arrow =
           i > 0
-            ? `<div class="text-center text-amber-400 font-mono text-xs font-bold">▲</div>`
+            ? `<div class="text-center text-status-warn-ink font-mono text-xs font-bold py-0.5">▲</div>`
             : '';
         return `
           ${arrow}
-          <div class="bg-surface border border-line-strong rounded-xl px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold text-ink text-center">
+          <div class="bg-surface border border-line-strong rounded-lg px-3.5 py-2 font-mono text-xs sm:text-sm font-semibold text-ink text-center">
             ${escapeHtml(node.label)}
           </div>
         `;
@@ -89,7 +92,7 @@ export function mountHerancaInspector(container, ctx) {
       .map(
         (opt, i) => `
         <button type="button" data-opt="${i}"
-          class="hi-opt-btn touch-btn p-4 rounded-2xl bg-code hover:opacity-90 border-2 border-line-strong text-code-ink font-mono font-extrabold text-base text-center">
+          class="hi-opt-btn touch-btn px-4 py-3.5 rounded-xl bg-code hover:border-accent-light border border-line-strong text-code-ink font-mono font-bold text-sm sm:text-base text-center">
           ${escapeHtml(opt)}
         </button>
       `
@@ -105,7 +108,7 @@ export function mountHerancaInspector(container, ctx) {
       idx,
       ctx.state,
       POO_HERANCA_INSPECTOR_BUCKET,
-      'bg-amber-600 text-white border-amber-400'
+      'bg-status-warn text-slate-950 border-status-warn'
     );
   }
 
@@ -115,13 +118,13 @@ export function mountHerancaInspector(container, ctx) {
       const val = q.options[i];
       if (val === q.answer) {
         btn.className =
-          'hi-opt-btn touch-btn p-4 rounded-2xl bg-emerald-600/30 border-2 border-emerald-400 text-emerald-300 font-mono font-extrabold text-base text-center';
+          'hi-opt-btn touch-btn px-4 py-3.5 rounded-xl bg-emerald-950/80 border-2 border-status-success text-emerald-300 font-mono font-bold text-sm sm:text-base text-center';
       } else if (val === chosenOpt) {
         btn.className =
-          'hi-opt-btn touch-btn p-4 rounded-2xl bg-rose-600/30 border-2 border-rose-400 text-rose-300 font-mono font-extrabold text-base text-center';
+          'hi-opt-btn touch-btn px-4 py-3.5 rounded-xl bg-rose-950/80 border-2 border-status-error text-rose-300 font-mono font-bold text-sm sm:text-base text-center';
       } else {
         btn.className =
-          'hi-opt-btn touch-btn p-4 rounded-2xl bg-surface border-2 border-line-subtle text-ink-muted font-mono font-bold text-base text-center opacity-50';
+          'hi-opt-btn touch-btn px-4 py-3.5 rounded-xl bg-surface border border-line-subtle text-ink-muted font-mono font-semibold text-sm sm:text-base text-center opacity-50';
       }
     });
   }
@@ -151,10 +154,10 @@ export function mountHerancaInspector(container, ctx) {
       }
 
       highlightOptionResult(chosen);
-      fb.className = `rounded-2xl p-4 border-2 space-y-3 ${
-        isRight ? 'bg-emerald-500/20 border-emerald-400 text-ink' : 'bg-rose-500/20 border-rose-400 text-ink'
+      fb.className = `si-feedback space-y-3 fade-in ${
+        isRight ? 'si-feedback-success' : 'si-feedback-error'
       }`;
-      el('feedback-text').innerHTML = `${isRight ? '✅ <strong>Correto!</strong>' : '❌ <strong>Não foi dessa vez!</strong>'} ${escapeHtml(q.explanation)}`;
+      el('feedback-text').innerHTML = `${isRight ? '<strong>Correto!</strong>' : '<strong>Não foi dessa vez.</strong>'} ${escapeHtml(q.explanation)}`;
       if (idx < HERANCA_INSPECTOR_QUIZ.length - 1) btnNext.classList.remove('hidden');
       fb.classList.remove('hidden');
       return;
@@ -166,8 +169,8 @@ export function mountHerancaInspector(container, ctx) {
     } else if (action === 'answer') {
       answered = true;
       highlightOptionResult(q.answer);
-      fb.className = 'rounded-2xl p-4 border-2 bg-amber-500/20 border-amber-400 text-ink space-y-3';
-      el('feedback-text').innerHTML = `<strong>Gabarito:</strong> <code class="bg-code text-code-ink px-2 py-0.5 rounded">${escapeHtml(q.answer)}</code> — ${escapeHtml(q.explanation)}`;
+      fb.className = 'si-feedback si-feedback-warn space-y-3 fade-in';
+      el('feedback-text').innerHTML = `<strong>Gabarito:</strong> <code class="bg-code text-code-ink px-2 py-0.5 rounded font-mono text-xs">${escapeHtml(q.answer)}</code> — ${escapeHtml(q.explanation)}`;
       if (idx < HERANCA_INSPECTOR_QUIZ.length - 1) btnNext.classList.remove('hidden');
       fb.classList.remove('hidden');
     }

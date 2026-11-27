@@ -7,9 +7,9 @@ export function mountPolyAbcDunder(container, ctx) {
   mountPythonSlotBuilder(container, ctx, {
     bucket: POO_POLY_BUILDER_BUCKET,
     challenges: POLY_BUILDER_CHALLENGES,
-    badgeColorClass: 'text-purple-500',
-    stepActiveClass: 'bg-purple-600 text-white border-purple-400',
-    chipsTitle: '🧩 Blocos de Polimorfismo & ABC (toque para encaixar):',
-    sideTitle: 'Simulador de Execução & Despacho Dinâmico',
+    badgeColorClass: 'text-accent-light',
+    stepActiveClass: 'bg-accent text-white border-accent',
+    chipsTitle: 'Blocos de polimorfismo e ABC',
+    sideTitle: 'Simulador de execução e despacho dinâmico',
   });
 }

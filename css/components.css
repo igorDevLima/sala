@@ -1,5 +1,5 @@
 /* ============================================================================
-   ESTILOS DE COMPONENTES E ACESSIBILIDADE DE LOUSA DIGITAL
+   SISTEMA DE COMPONENTES & ACESSIBILIDADE DE LOUSA DIGITAL
    ============================================================================ */
 
 html {
@@ -8,7 +8,7 @@ html {
 }
 
 html.font-large {
-  font-size: 19px;
+  font-size: 18.5px;
 }
 
 @media (max-width: 768px) {
@@ -20,74 +20,326 @@ html.font-large {
 body {
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Botões otimizados para toque em lousa digital */
+code, pre, .font-mono {
+  font-variant-ligatures: contextual;
+}
+
+/* Foco visível acessível em todos os temas */
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgb(var(--accent-light));
+  outline-offset: 2px;
+}
+
+/* Alvos de toque equilibrados: 42px padrão, 52px no Modo Projeção (font-large) */
 .touch-btn {
-  min-height: 52px;
-  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  min-height: 42px;
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
+              background-color 0.15s ease,
+              border-color 0.15s ease,
+              color 0.15s ease,
+              box-shadow 0.15s ease;
 }
 
-.touch-btn:active {
-  transform: scale(0.97);
+html.font-large .touch-btn {
+  min-height: 50px;
 }
 
-/* Lacunas de código clicáveis (Atividade Ionic Builder) */
+.touch-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ============================================================================
+   BOTÕES PADRONIZADOS DO DESIGN SYSTEM
+   ============================================================================ */
+.si-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.si-btn-lg {
+  padding: 0.725rem 1.35rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.si-btn-primary {
+  background-color: rgb(var(--accent));
+  color: #ffffff;
+  border-color: rgb(var(--accent));
+  box-shadow: var(--shadow-sm);
+}
+.si-btn-primary:hover {
+  background-color: rgb(var(--accent-dark));
+  border-color: rgb(var(--accent-dark));
+}
+[data-theme="contrast"] .si-btn-primary {
+  color: #000000;
+}
+
+.si-btn-success {
+  background-color: rgb(var(--status-success));
+  color: #ffffff;
+  border-color: rgb(var(--status-success));
+  box-shadow: var(--shadow-sm);
+}
+.si-btn-success:hover {
+  filter: brightness(1.06);
+}
+[data-theme="contrast"] .si-btn-success {
+  color: #000000;
+}
+
+.si-btn-secondary {
+  background-color: rgb(var(--bg-surface-2));
+  color: rgb(var(--text-primary));
+  border-color: rgb(var(--border-subtle));
+}
+.si-btn-secondary:hover {
+  background-color: rgb(var(--bg-hover));
+  border-color: rgb(var(--border-strong));
+}
+
+.si-btn-ghost {
+  background-color: transparent;
+  color: rgb(var(--text-secondary));
+  border-color: rgb(var(--border-subtle));
+}
+.si-btn-ghost:hover {
+  background-color: rgb(var(--bg-surface-2));
+  color: rgb(var(--text-primary));
+  border-color: rgb(var(--border-strong));
+}
+
+.si-btn-hint {
+  background-color: rgb(var(--status-warn) / 0.12);
+  color: rgb(var(--status-warn-ink));
+  border-color: rgb(var(--status-warn) / 0.35);
+}
+.si-btn-hint:hover {
+  background-color: rgb(var(--status-warn) / 0.2);
+}
+
+.si-btn-teacher {
+  background-color: rgb(var(--bg-surface));
+  color: rgb(var(--text-secondary));
+  border-color: rgb(var(--border-subtle));
+  font-size: 0.8125rem;
+  padding: 0.45rem 0.85rem;
+}
+.si-btn-teacher:hover {
+  color: rgb(var(--status-warn-ink));
+  border-color: rgb(var(--status-warn) / 0.45);
+  background-color: rgb(var(--status-warn) / 0.08);
+}
+
+/* ============================================================================
+   CONTÊINERES E JANELAS DE CÓDIGO
+   ============================================================================ */
+.si-panel {
+  background-color: rgb(var(--bg-surface));
+  border: 1px solid rgb(var(--border-subtle));
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.si-subpanel {
+  background-color: rgb(var(--bg-surface-2) / 0.65);
+  border: 1px solid rgb(var(--border-subtle));
+  border-radius: 0.875rem;
+}
+
+.si-code-shell {
+  background-color: rgb(var(--bg-code));
+  border: 1px solid rgb(var(--border-subtle));
+  border-radius: 0.875rem;
+  overflow: hidden;
+}
+
+.si-code-bar {
+  background-color: rgb(var(--bg-code-2));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.55rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.si-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background-color: rgb(var(--bg-surface-2));
+  border: 1px solid rgb(var(--border-subtle));
+}
+
+.si-segmented-btn {
+  min-height: 38px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+html.font-large .si-segmented-btn {
+  min-height: 44px;
+}
+
+.si-segmented-btn[aria-selected="true"] {
+  background-color: rgb(var(--bg-surface));
+  color: rgb(var(--text-primary));
+  box-shadow: var(--shadow-sm);
+}
+
+.si-segmented-btn[aria-selected="false"] {
+  color: rgb(var(--text-muted));
+}
+.si-segmented-btn[aria-selected="false"]:hover {
+  color: rgb(var(--text-primary));
+}
+
+/* Feedback inline semântico */
+.si-feedback {
+  border-radius: 0.875rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid transparent;
+  border-left-width: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.si-feedback-success {
+  background-color: rgb(var(--status-success) / 0.11);
+  border-color: rgb(var(--status-success) / 0.35);
+  border-left-color: rgb(var(--status-success));
+  color: rgb(var(--text-primary));
+}
+
+.si-feedback-warn {
+  background-color: rgb(var(--status-warn) / 0.11);
+  border-color: rgb(var(--status-warn) / 0.35);
+  border-left-color: rgb(var(--status-warn));
+  color: rgb(var(--text-primary));
+}
+
+.si-feedback-error {
+  background-color: rgb(var(--status-error) / 0.11);
+  border-color: rgb(var(--status-error) / 0.35);
+  border-left-color: rgb(var(--status-error));
+  color: rgb(var(--text-primary));
+}
+
+/* Badges de status com alto contraste em todos os temas */
+.si-badge-success {
+  background-color: rgb(var(--status-success) / 0.14);
+  color: rgb(var(--status-success-ink));
+  border: 1px solid rgb(var(--status-success) / 0.3);
+}
+
+.si-badge-warn {
+  background-color: rgb(var(--status-warn) / 0.14);
+  color: rgb(var(--status-warn-ink));
+  border: 1px solid rgb(var(--status-warn) / 0.3);
+}
+
+.si-badge-error {
+  background-color: rgb(var(--status-error) / 0.14);
+  color: rgb(var(--status-error-ink));
+  border: 1px solid rgb(var(--status-error) / 0.3);
+}
+
+.si-badge-accent {
+  background-color: rgb(var(--accent) / 0.14);
+  color: rgb(var(--accent-light));
+  border: 1px solid rgb(var(--accent) / 0.3);
+}
+
+/* ============================================================================
+   LACUNAS DE CÓDIGO CLICÁVEIS (.code-slot)
+   ============================================================================ */
 .code-slot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 140px;
-  min-height: 40px;
-  padding: 4px 12px;
-  margin: 2px 4px;
-  border-radius: 10px;
-  border: 2px dashed var(--slot-border);
+  min-width: 132px;
+  min-height: 36px;
+  padding: 3px 11px;
+  margin: 2px 3px;
+  border-radius: 7px;
+  border: 1.5px dashed var(--slot-border);
   background-color: var(--slot-bg);
   color: var(--slot-text);
   font-family: 'JetBrains Mono', monospace;
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 0.9em;
   cursor: pointer;
   transition: all 0.15s ease;
   vertical-align: middle;
 }
 
+.code-slot:hover {
+  border-color: rgb(var(--accent-light));
+}
+
 .code-slot.active-slot {
-  border-color: rgb(var(--accent));
+  border-color: rgb(var(--accent-light));
   border-style: solid;
   background-color: rgb(var(--accent) / 0.22);
-  color: rgb(var(--accent-light));
-  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.35);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgb(var(--accent) / 0.3);
 }
 
 .code-slot.filled {
   border-style: solid;
-  border-color: rgb(var(--accent));
+  border-color: rgb(var(--accent) / 0.8);
   background-color: var(--slot-filled-bg);
   color: var(--slot-filled-text);
 }
 
 .code-slot.correct {
-  border-color: #10b981;
-  background-color: rgba(16, 185, 129, 0.25);
+  border-color: rgb(var(--status-success));
+  background-color: rgba(16, 185, 129, 0.22);
   color: #6ee7b7;
 }
 
 .code-slot.wrong {
-  border-color: #f43f5e;
-  background-color: rgba(244, 63, 94, 0.25);
+  border-color: rgb(var(--status-error));
+  background-color: rgba(244, 63, 94, 0.22);
   color: #fda4af;
 }
 
-/* Mockup de Smartphone estilo Ionic */
+/* ============================================================================
+   MOCKUP DE SMARTPHONE ESTILO IONIC
+   ============================================================================ */
 .phone-frame {
   width: 100%;
-  max-width: 330px;
-  min-height: 510px;
-  background: #0f172a;
-  border: 8px solid #334155;
-  border-radius: 36px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 2px #1e293b;
+  max-width: 316px;
+  min-height: 488px;
+  background: #141820;
+  border: 6px solid #2b3444;
+  border-radius: 32px;
+  box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -95,11 +347,11 @@ body {
 }
 
 .phone-notch {
-  width: 110px;
-  height: 22px;
-  background: #0f172a;
-  border-bottom-left-radius: 14px;
-  border-bottom-right-radius: 14px;
+  width: 96px;
+  height: 18px;
+  background: #141820;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
   margin: 0 auto;
   position: relative;
   z-index: 20;
@@ -136,12 +388,12 @@ body {
 .bm-margin-layer {
   background: repeating-linear-gradient(
     45deg,
-    rgba(245, 158, 11, 0.24),
-    rgba(245, 158, 11, 0.24) 8px,
-    rgba(245, 158, 11, 0.12) 8px,
-    rgba(245, 158, 11, 0.12) 16px
+    rgba(245, 158, 11, 0.22),
+    rgba(245, 158, 11, 0.22) 8px,
+    rgba(245, 158, 11, 0.09) 8px,
+    rgba(245, 158, 11, 0.09) 16px
   );
-  border: 2px dashed rgba(245, 158, 11, 0.7);
+  border: 2px dashed rgba(245, 158, 11, 0.72);
 }
 
 /* Scrollbar adaptada ao tema */
@@ -163,11 +415,11 @@ body {
   background: var(--scrollbar-thumb-hover);
 }
 
-/* Animação de entrada */
+/* Animação sutil de entrada */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -176,5 +428,5 @@ body {
 }
 
 .fade-in {
-  animation: fadeIn 0.22s ease-out forwards;
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

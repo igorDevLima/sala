@@ -9,11 +9,11 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Fontes Inter e JetBrains Mono -->
+  <!-- Fontes Plus Jakarta Sans, Inter e JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -23,6 +23,7 @@
       theme: {
         extend: {
           fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
             sans: ['Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
@@ -30,7 +31,9 @@
             app: 'rgb(var(--bg-app) / <alpha-value>)',
             surface: 'rgb(var(--bg-surface) / <alpha-value>)',
             'surface-2': 'rgb(var(--bg-surface-2) / <alpha-value>)',
+            hover: 'rgb(var(--bg-hover) / <alpha-value>)',
             code: 'rgb(var(--bg-code) / <alpha-value>)',
+            'code-2': 'rgb(var(--bg-code-2) / <alpha-value>)',
             'line-subtle': 'rgb(var(--border-subtle) / <alpha-value>)',
             'line-strong': 'rgb(var(--border-strong) / <alpha-value>)',
             ink: 'rgb(var(--text-primary) / <alpha-value>)',
@@ -42,6 +45,15 @@
               dark: 'rgb(var(--accent-dark) / <alpha-value>)',
             },
             'code-ink': 'rgb(var(--code-accent) / <alpha-value>)',
+            status: {
+              success: 'rgb(var(--status-success) / <alpha-value>)',
+              'success-ink': 'rgb(var(--status-success-ink) / <alpha-value>)',
+              warn: 'rgb(var(--status-warn) / <alpha-value>)',
+              'warn-ink': 'rgb(var(--status-warn-ink) / <alpha-value>)',
+              error: 'rgb(var(--status-error) / <alpha-value>)',
+              'error-ink': 'rgb(var(--status-error-ink) / <alpha-value>)',
+              'info-ink': 'rgb(var(--status-info-ink) / <alpha-value>)',
+            },
           },
         },
       },
@@ -54,89 +66,98 @@
   <link rel="stylesheet" href="./css/components.css" />
 </head>
 
-<body class="min-h-screen flex flex-col antialiased bg-app text-ink transition-colors duration-200">
+<body class="min-h-screen flex flex-col antialiased bg-app text-ink font-sans transition-colors duration-200">
 
   <!-- ==================== BARRA SUPERIOR (HEADER) ==================== -->
   <header class="sticky top-0 z-40 pointer-events-none">
     <div
       id="header-panel"
-      class="pointer-events-auto bg-surface/95 backdrop-blur-md border-b border-line-subtle shadow-lg"
+      class="pointer-events-auto bg-surface/95 backdrop-blur-md border-b border-line-subtle"
+      style="box-shadow: var(--shadow-sm);"
     >
-      <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex flex-col gap-3">
-        <!-- Linha 1: Controles globais de acessibilidade, tema e projeção -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-accent flex items-center justify-center text-white font-mono font-extrabold text-sm shadow-md shadow-accent/30">
-              &lt;/&gt;
-            </div>
-            <div>
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-ink leading-tight">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Identidade -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-accent flex items-center justify-center text-white shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <h1 class="font-display text-base sm:text-[17px] font-bold tracking-tight text-ink">
                 Sala Interativa
               </h1>
-              <p class="text-xs text-ink-muted font-medium">
-                Atividades para Lousa Digital
-              </p>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md bg-surface-2 border border-line-subtle text-[11px] font-semibold text-ink-muted">
+                Prof. Igor
+              </span>
             </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- Seletor de Tema -->
-            <button
-              id="btn-theme-toggle"
-              type="button"
-              class="touch-btn px-3.5 py-2 rounded-xl bg-surface-2 hover:opacity-90 border border-line-strong text-ink font-semibold text-sm flex items-center gap-2"
-              title="Alternar tema visual (Escuro / Claro / Alto Contraste)"
-            >
-              <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
-              <span id="theme-toggle-label">Escuro</span>
-            </button>
-
-            <!-- Tamanho da Fonte -->
-            <button
-              id="btn-font-toggle"
-              type="button"
-              class="touch-btn px-3.5 py-2 rounded-xl bg-surface-2 hover:opacity-90 border border-line-strong text-ink font-semibold text-sm flex items-center gap-2"
-              title="Alternar tamanho da fonte para projeção"
-            >
-              <span class="font-mono text-base font-extrabold text-accent-light">A+</span>
-              <span id="font-toggle-label">Normal</span>
-            </button>
-
-            <!-- Tela Cheia -->
-            <button
-              id="btn-fullscreen"
-              type="button"
-              class="touch-btn px-4 py-2 rounded-xl bg-accent hover:bg-accent-dark text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-accent/25"
-              title="Ativar ou sair do modo Tela Cheia"
-            >
-              <svg id="fs-icon-expand" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-              </svg>
-              <svg id="fs-icon-compress" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
-              </svg>
-              <span id="fs-label" class="hidden sm:inline">Tela Cheia</span>
-            </button>
+            <p class="text-[11px] sm:text-xs text-ink-muted font-medium">
+              Prática guiada de programação
+            </p>
           </div>
         </div>
 
-        <!-- Linha 2: Seletor de Matérias (renderizado dinamicamente pelo router) -->
-        <nav id="subject-nav" aria-label="Matérias" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-2"></nav>
+        <!-- Seletor de Matérias (renderizado dinamicamente pelo router) -->
+        <nav id="subject-nav" aria-label="Disciplinas" class="order-3 lg:order-2 w-full lg:w-auto flex items-center gap-1 p-1 rounded-xl bg-surface-2 border border-line-subtle overflow-x-auto"></nav>
+
+        <!-- Controles globais de projeção e acessibilidade -->
+        <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2">
+          <!-- Seletor de Tema -->
+          <button
+            id="btn-theme-toggle"
+            type="button"
+            class="touch-btn si-btn si-btn-ghost px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm"
+            title="Alternar tema visual (Escuro / Claro / Alto Contraste)"
+          >
+            <span id="theme-toggle-icon" class="flex items-center justify-center" aria-hidden="true"></span>
+            <span id="theme-toggle-label" class="hidden sm:inline">Escuro</span>
+          </button>
+
+          <!-- Tamanho da Fonte -->
+          <button
+            id="btn-font-toggle"
+            type="button"
+            class="touch-btn si-btn si-btn-ghost px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm"
+            title="Alternar tamanho da fonte para projeção"
+          >
+            <span class="font-mono text-xs sm:text-sm font-bold text-accent-light">A+</span>
+            <span id="font-toggle-label" class="hidden sm:inline">Normal</span>
+          </button>
+
+          <!-- Tela Cheia -->
+          <button
+            id="btn-fullscreen"
+            type="button"
+            class="touch-btn si-btn si-btn-primary px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm"
+            title="Ativar ou sair do modo Tela Cheia"
+          >
+            <svg id="fs-icon-expand" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <svg id="fs-icon-compress" class="w-4 h-4 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
+            </svg>
+            <span id="fs-label" class="hidden md:inline">Tela Cheia</span>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Aba para esconder/mostrar o header -->
+    <!-- Aba discreta para recolher/expandir o cabeçalho em modo projeção -->
     <div class="flex justify-center">
       <button
         id="btn-toggle-header"
         type="button"
         aria-expanded="true"
         aria-controls="header-panel"
-        class="pointer-events-auto px-5 py-1.5 rounded-b-xl bg-surface/95 hover:bg-surface-2 border-x border-b border-line-subtle text-ink-2 hover:text-ink text-xs font-bold shadow-md flex items-center gap-1.5 transition-colors"
+        title="Recolher ou expandir barra superior"
+        class="pointer-events-auto px-3.5 py-1 rounded-b-lg bg-surface/95 hover:bg-surface-2 border-x border-b border-line-subtle text-ink-muted hover:text-ink text-[11px] font-semibold flex items-center gap-1 transition-colors"
+        style="box-shadow: var(--shadow-sm);"
       >
-        <svg id="header-chevron" class="w-4 h-4 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <svg id="header-chevron" class="w-3.5 h-3.5 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
         </svg>
       </button>
@@ -144,16 +165,16 @@
   </header>
 
   <!-- Toast de aviso -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2 max-w-sm"></div>
 
   <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
-  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5">
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5">
     <!-- Renderizado dinamicamente conforme a matéria/atividade ativa -->
   </main>
 
-  <!-- Rodapé -->
-  <footer class="border-t border-line-subtle py-4 text-center text-xs sm:text-sm text-ink-muted">
-    Hub de Prática de Programação • Otimizado para Lousas Digitais Touch em Sala de Aula
+  <!-- Rodapé discreto -->
+  <footer class="border-t border-line-subtle py-3.5 px-4 text-center text-xs text-ink-muted">
+    Sala Interativa • Atividades práticas de programação para sala de aula e lousa digital
   </footer>
 
   <!-- Ponto de entrada modular -->

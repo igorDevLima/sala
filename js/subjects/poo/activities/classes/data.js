@@ -20,8 +20,8 @@ function renderMemoryCard({ className, varName, attrs, extraClassAttrs = [], ter
 
   const classAttrHtml = extraClassAttrs.length
     ? `
-      <div class="bg-surface border border-purple-500/30 rounded-xl p-3 space-y-1.5">
-        <div class="text-xs font-bold uppercase tracking-wider text-purple-400">Atributos da Classe (${escapeHtml(className)})</div>
+      <div class="bg-surface border border-line-subtle rounded-xl p-3 space-y-1.5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-accent-light">Atributos da Classe (${escapeHtml(className)})</div>
         ${extraClassAttrs
           .map(
             ([k, v]) => `
@@ -135,9 +135,9 @@ export const CLASSES_BUILDER_CHALLENGES = [
               ${okA1 ? "{'nome': 'Lucas', 'nota': 8.5}" : 'Objeto a1 não instanciado'}
             </div>
           </div>
-          <div class="bg-surface border border-emerald-500/40 rounded-xl p-3 space-y-1.5">
+          <div class="bg-surface border border-status-success/40 rounded-xl p-3 space-y-1.5">
             <div class="flex justify-between text-xs font-mono">
-              <span class="font-bold text-emerald-400">a2</span>
+              <span class="font-bold text-status-success-ink">a2</span>
               <span class="text-ink-muted">mem: 0x108F</span>
             </div>
             <div class="bg-code rounded-lg px-3 py-1.5 font-mono text-xs text-emerald-300">
@@ -261,7 +261,7 @@ export const FACTORY_CLASSES = [
       {
         id: 'dano',
         label: '.receber_dano(25)',
-        cls: 'bg-rose-500/20 border-rose-500/40 text-rose-400',
+        cls: 'si-badge-error',
         run(st, varName) {
           st.hp = Math.max(0, st.hp - 25);
           return `${varName}.receber_dano(25) -> hp agora é ${st.hp}`;
@@ -270,7 +270,7 @@ export const FACTORY_CLASSES = [
       {
         id: 'curar',
         label: '.curar(20)',
-        cls: 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400',
+        cls: 'si-badge-success',
         run(st, varName) {
           st.hp = Math.min(100, st.hp + 20);
           return `${varName}.curar(20) -> hp agora é ${st.hp}`;
@@ -279,7 +279,7 @@ export const FACTORY_CLASSES = [
       {
         id: 'nivel',
         label: '.subir_nivel()',
-        cls: 'bg-amber-500/20 border-amber-500/40 text-amber-400',
+        cls: 'si-badge-warn',
         run(st, varName) {
           st.nivel += 1;
           return `${varName}.subir_nivel() -> nivel agora é ${st.nivel}`;
@@ -320,7 +320,7 @@ export const FACTORY_CLASSES = [
       {
         id: 'ligar',
         label: '.ligar()',
-        cls: 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400',
+        cls: 'si-badge-success',
         run(st, varName) {
           st.ligada = true;
           return `${varName}.ligar() -> ligada = True`;
@@ -329,7 +329,7 @@ export const FACTORY_CLASSES = [
       {
         id: 'desligar',
         label: '.desligar()',
-        cls: 'bg-slate-500/20 border-slate-500/40 text-slate-300',
+        cls: 'bg-surface-2 border-line-strong text-ink-2',
         run(st, varName) {
           st.ligada = false;
           return `${varName}.desligar() -> ligada = False`;
@@ -338,7 +338,7 @@ export const FACTORY_CLASSES = [
       {
         id: 'brilho',
         label: '.aumentar_brilho()',
-        cls: 'bg-amber-500/20 border-amber-500/40 text-amber-400',
+        cls: 'si-badge-warn',
         run(st, varName) {
           st.brilho = Math.min(100, st.brilho + 20);
           return `${varName}.aumentar_brilho() -> brilho = ${st.brilho}%`;
@@ -377,7 +377,7 @@ export const FACTORY_CLASSES = [
       {
         id: 'add',
         label: '.adicionar("Track")',
-        cls: 'bg-accent/20 border-accent/40 text-accent-light',
+        cls: 'si-badge-accent',
         run(st, varName) {
           const faixa = `Faixa #${st.musicas.length + 1}`;
           st.musicas = [...st.musicas, faixa];
@@ -387,7 +387,7 @@ export const FACTORY_CLASSES = [
       {
         id: 'tocar',
         label: '.tocar()',
-        cls: 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400',
+        cls: 'si-badge-success',
         run(st, varName) {
           if (st.musicas.length === 0) {
             return `${varName}.tocar() -> Playlist vazia! Adicione músicas antes.`;

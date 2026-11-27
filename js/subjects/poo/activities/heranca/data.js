@@ -8,18 +8,18 @@ function renderInheritanceTree(levels, terminalOutput, isSolved) {
           ? 'border-amber-500/50 bg-surface'
           : 'border-accent/50 bg-surface';
       const badgeText = i === 0 ? 'Superclasse (Base)' : i === 1 ? 'Subclasse (Filha)' : 'Subclasse (Nível 3)';
-      const badgeCls = i === 0 ? 'bg-amber-500/20 text-amber-400' : 'bg-accent/20 text-accent-light';
+      const badgeCls = i === 0 ? 'si-badge-warn' : 'si-badge-accent';
       const arrow =
         i > 0
-          ? `<div class="flex justify-center py-1 text-amber-400 font-mono text-xs font-bold">▲ herda de</div>`
+          ? `<div class="flex justify-center py-1 text-status-warn-ink font-mono text-xs font-semibold">▲ herda de</div>`
           : '';
 
       return `
         ${arrow}
-        <div class="border-2 ${borderCls} rounded-xl p-3 space-y-1.5">
+        <div class="border ${borderCls} rounded-xl p-3 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-extrabold text-sm text-ink">${escapeHtml(lvl.name)}</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${badgeText}</span>
+            <span class="font-mono font-bold text-sm text-ink">${escapeHtml(lvl.name)}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${badgeCls}">${badgeText}</span>
           </div>
           <div class="font-mono text-xs text-ink-2">${escapeHtml(lvl.members)}</div>
         </div>

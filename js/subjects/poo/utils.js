@@ -1,4 +1,4 @@
-import { escapeHtml } from '../../core/utils.js';
+import { escapeHtml, UI_ICONS } from '../../core/utils.js';
 
 const PY_KEYWORDS = new Set([
   'class', 'def', 'return', 'from', 'import', 'if', 'elif', 'else',
@@ -65,18 +65,18 @@ export function highlightPython(code) {
 }
 
 /**
- * Renderiza os botões de navegação de desafios (1, ✓ 2, ...).
+ * Renderiza os botões de navegação de desafios (1, 2, ...).
  */
-export function renderStepButtons(items, activeIdx, state, bucket, activeClasses = 'bg-accent text-white border-accent-light') {
+export function renderStepButtons(items, activeIdx, state, bucket, activeClasses = 'bg-accent text-white border-accent') {
   return items
     .map((item, i) => {
       const done = state.isCompleted(bucket, item.id);
       const active = i === activeIdx;
-      let cls = 'touch-btn px-4 py-2 rounded-xl font-bold text-sm border-2 ';
+      let cls = 'touch-btn px-3.5 py-1.5 rounded-lg font-semibold text-sm tabular-nums border inline-flex items-center gap-1.5 ';
       if (active) cls += activeClasses;
-      else if (done) cls += 'bg-emerald-500/20 text-emerald-500 border-emerald-500/50';
+      else if (done) cls += 'si-badge-success';
       else cls += 'bg-surface-2 text-ink-2 border-line-subtle hover:border-line-strong';
-      return `<button type="button" data-step="${i}" class="${cls}">${done ? '✓ ' : ''}${i + 1}</button>`;
+      return `<button type="button" data-step="${i}" class="${cls}">${done ? UI_ICONS.check : ''}<span>${i + 1}</span></button>`;
     })
     .join('');
 }
@@ -106,20 +106,21 @@ export function renderPythonTemplate(template, userSlots, activeSlot, validation
 /**
  * Monta uma atividade com abas de sub-modos e agrega suas funções de limpeza.
  */
-export function mountTabbedActivity(container, ctx, { title, description, activeBtnClass, tabs }) {
+export function mountTabbedActivity(container, ctx, { title, description, tabs }) {
   container.innerHTML = `
     <div class="space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line-subtle pb-4">
-        <div>
-          <h2 class="text-2xl font-extrabold text-ink">${escapeHtml(title)}</h2>
-          <p class="text-ink-muted text-sm sm:text-base">${escapeHtml(description)}</p>
+      <div class="flex flex-wrap items-start sm:items-center justify-between gap-4 border-b border-line-subtle pb-4">
+        <div class="space-y-0.5">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ink tracking-tight">${escapeHtml(title)}</h2>
+          <p class="text-ink-muted text-sm">${escapeHtml(description)}</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 bg-surface-2 p-1.5 rounded-2xl border border-line-subtle">
+        <div class="si-segmented" role="tablist" aria-label="Modo da atividade">
           ${tabs
             .map(
-              (tab) => `
-            <button type="button" data-mode="${tab.id}" class="touch-btn px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base">
-              ${tab.label}
+              (tab, i) => `
+            <button type="button" role="tab" data-mode="${tab.id}" aria-selected="${i === 0 ? 'true' : 'false'}" class="si-segmented-btn">
+              ${tab.icon || ''}
+              <span>${escapeHtml(tab.label)}</span>
             </button>
           `
             )
@@ -148,9 +149,7 @@ export function mountTabbedActivity(container, ctx, { title, description, active
       const panel = container.querySelector(`[data-panel="${tab.id}"]`);
       const btn = container.querySelector(`[data-mode="${tab.id}"]`);
       panel.classList.toggle('hidden', !active);
-      btn.className = active
-        ? `touch-btn px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base shadow ${activeBtnClass}`
-        : 'touch-btn px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base text-ink-2 hover:bg-surface';
+      btn.setAttribute('aria-selected', String(active));
     });
   }
 
@@ -173,9 +172,9 @@ export function mountPythonSlotBuilder(container, ctx, config) {
     bucket,
     challenges,
     badgeColorClass = 'text-accent-light',
-    stepActiveClass = 'bg-accent text-white border-accent-light',
-    chipsTitle = '🧩 Blocos Python (toque para encaixar):',
-    sideTitle = 'Visualização em Tempo Real',
+    stepActiveClass = 'bg-accent text-white border-accent',
+    chipsTitle = 'Blocos de sintaxe Python',
+    sideTitle = 'Visualização em tempo real',
   } = config;
 
   let currentIdx = 0;
@@ -186,74 +185,76 @@ export function mountPythonSlotBuilder(container, ctx, config) {
   container.innerHTML = `
     <div class="space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div data-role="steps" class="flex flex-wrap items-center gap-2"></div>
+        <div data-role="steps" class="flex flex-wrap items-center gap-1.5"></div>
         <button type="button" data-action="answer"
-          class="touch-btn px-4 py-2 rounded-xl bg-surface-2 hover:opacity-90 border border-amber-500/40 text-amber-500 font-bold text-sm flex items-center gap-2"
+          class="touch-btn si-btn si-btn-teacher"
           title="Modo Professor: preencher resposta correta">
-          Gabarito (Professor)
+          ${UI_ICONS.teacher}
+          <span>Gabarito</span>
         </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 space-y-4">
-          <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4">
-            <div class="flex items-center gap-2 ${badgeColorClass} font-bold text-sm uppercase tracking-wider mb-1">
+          <div class="si-subpanel p-4 space-y-1">
+            <div class="text-xs font-semibold uppercase tracking-wider ${badgeColorClass}">
               <span data-role="badge"></span>
             </div>
-            <h3 data-role="title" class="text-xl font-extrabold text-ink mb-1"></h3>
-            <p data-role="desc" class="text-ink-2 text-sm sm:text-base"></p>
+            <h3 data-role="title" class="font-display text-lg sm:text-xl font-bold text-ink"></h3>
+            <p data-role="desc" class="text-ink-2 text-sm leading-relaxed"></p>
           </div>
 
-          <div class="bg-code border-2 border-line-subtle rounded-2xl overflow-hidden shadow-inner">
-            <div class="bg-surface-2 px-4 py-2.5 border-b border-line-subtle flex flex-wrap items-center justify-between gap-2">
+          <div class="si-code-shell">
+            <div class="si-code-bar">
               <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                <span data-role="filename" class="ml-2 font-mono text-xs sm:text-sm text-ink-2 font-semibold">main.py</span>
+                ${UI_ICONS.fileCode}
+                <span data-role="filename" class="font-mono text-xs sm:text-sm text-slate-200 font-semibold">main.py</span>
               </div>
-              <span class="text-xs text-ink-muted font-medium">Toque em uma lacuna e depois no bloco Python</span>
+              <span class="text-xs text-slate-400">Toque em uma lacuna e escolha o bloco</span>
             </div>
-            <div data-role="code-area" class="p-4 sm:p-5 font-mono text-sm sm:text-base text-slate-200 overflow-x-auto"></div>
+            <div data-role="code-area" class="p-4 sm:p-5 font-mono text-sm sm:text-[15px] text-slate-200 overflow-x-auto"></div>
           </div>
 
-          <div class="bg-surface-2/60 border border-line-subtle rounded-2xl p-4">
-            <div class="text-sm font-bold text-ink-2 mb-3 flex flex-wrap items-center justify-between gap-2">
-              <span>${escapeHtml(chipsTitle)}</span>
+          <div class="si-subpanel p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-ink">${escapeHtml(chipsTitle)}</span>
               <span class="text-xs text-ink-muted">Toque na lacuna preenchida para remover</span>
             </div>
-            <div data-role="chips" class="flex flex-wrap gap-2.5"></div>
+            <div data-role="chips" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="button" data-action="check"
-              class="touch-btn flex-1 sm:flex-none px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-lg shadow-emerald-600/25">
-              ✓ Executar &amp; Verificar
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" data-action="check" class="touch-btn si-btn si-btn-success si-btn-lg flex-1 sm:flex-none">
+              ${UI_ICONS.play}
+              <span>Executar e verificar</span>
             </button>
-            <button type="button" data-action="clear"
-              class="touch-btn px-5 py-3.5 rounded-2xl bg-surface-2 hover:opacity-90 border border-line-strong text-ink font-bold text-base">
-              ↺ Limpar
+            <button type="button" data-action="clear" class="touch-btn si-btn si-btn-secondary si-btn-lg">
+              ${UI_ICONS.reset}
+              <span>Limpar</span>
             </button>
-            <button type="button" data-action="hint"
-              class="touch-btn px-5 py-3.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-500 font-bold text-base">
-              Dica
+            <button type="button" data-action="hint" class="touch-btn si-btn si-btn-hint si-btn-lg">
+              ${UI_ICONS.hint}
+              <span>Dica</span>
             </button>
-            <button type="button" data-action="next"
-              class="hidden touch-btn px-6 py-3.5 rounded-2xl bg-accent hover:bg-accent-dark text-white font-extrabold text-base shadow-lg shadow-accent/30">
-              Próximo Desafio →
+            <button type="button" data-action="next" class="hidden touch-btn si-btn si-btn-primary si-btn-lg">
+              <span>Próximo desafio</span>
+              ${UI_ICONS.arrowRight}
             </button>
           </div>
 
-          <div data-role="hint-box" class="hidden bg-amber-500/15 border border-amber-500/40 rounded-2xl p-4 text-ink text-sm sm:text-base"></div>
-          <div data-role="feedback" class="hidden rounded-2xl p-4 border-2 text-sm sm:text-base"></div>
+          <div data-role="hint-box" class="hidden si-feedback si-feedback-warn"></div>
+          <div data-role="feedback" class="hidden si-feedback"></div>
         </div>
 
-        <div class="lg:col-span-5 space-y-3">
-          <div class="text-sm font-bold text-ink-2 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span data-role="side-title">${escapeHtml(sideTitle)}</span>
+        <div class="lg:col-span-5 space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <span data-role="side-title" class="text-xs font-semibold uppercase tracking-wider text-ink-muted">${escapeHtml(sideTitle)}</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-status-success-ink">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+              Ao vivo
+            </span>
           </div>
-          <div data-role="visual-panel" class="bg-surface-2/60 border-2 border-line-subtle rounded-2xl p-4 space-y-4"></div>
+          <div data-role="visual-panel" class="si-subpanel p-4 space-y-3.5"></div>
         </div>
       </div>
     </div>
@@ -274,7 +275,7 @@ export function mountPythonSlotBuilder(container, ctx, config) {
     el('desc').textContent = ch.desc;
     el('filename').textContent = ch.filename || 'main.py';
     el('hint-box').classList.add('hidden');
-    el('hint-box').textContent = `💡 Dica: ${ch.hint}`;
+    el('hint-box').innerHTML = `<div class="flex items-start gap-2.5"><span class="text-status-warn-ink mt-0.5">${UI_ICONS.hint}</span><div><strong>Dica:</strong> ${escapeHtml(ch.hint)}</div></div>`;
     el('feedback').classList.add('hidden');
     btnNext.classList.add('hidden');
 
@@ -293,10 +294,10 @@ export function mountPythonSlotBuilder(container, ctx, config) {
         const used = usedCount >= totalOfChip;
         return `
           <button type="button" data-chip="${chipIdx}"
-            class="touch-btn px-4 py-2.5 rounded-xl font-mono font-bold text-sm sm:text-base border-2 transition-all ${
+            class="touch-btn px-3.5 py-2 rounded-lg font-mono font-semibold text-sm border transition-all ${
               used
-                ? 'bg-surface border-line-subtle text-ink-muted opacity-60'
-                : 'bg-code hover:bg-accent/25 border-accent/60 text-code-ink shadow-sm'
+                ? 'bg-surface border-line-subtle text-ink-muted opacity-55'
+                : 'bg-code hover:border-accent-light border-line-strong text-code-ink'
             }">
             ${escapeHtml(chip)}
           </button>
@@ -359,13 +360,13 @@ export function mountPythonSlotBuilder(container, ctx, config) {
       userSlots = [...ch.answers];
       isSolved = true;
       renderAll(ch.answers.map(() => true));
-      fb.className = 'rounded-2xl p-4 border-2 bg-amber-500/20 border-amber-400 text-ink font-semibold';
-      fb.textContent = '📖 Gabarito preenchido pelo professor para demonstração em sala.';
+      fb.className = 'si-feedback si-feedback-warn fade-in';
+      fb.innerHTML = '<strong>Gabarito preenchido (Modo Professor)</strong> para demonstração em sala.';
       fb.classList.remove('hidden');
     } else if (action === 'check') {
       if (userSlots.some((v) => v === null)) {
-        fb.className = 'rounded-2xl p-4 border-2 bg-amber-500/20 border-amber-400 text-ink font-semibold';
-        fb.textContent = '⚠️ Preencha todas as lacunas antes de executar o código Python!';
+        fb.className = 'si-feedback si-feedback-warn fade-in';
+        fb.innerHTML = `<div class="flex items-center gap-2.5"><span class="text-status-warn-ink">${UI_ICONS.warn}</span><span>Preencha todas as lacunas antes de executar o código Python.</span></div>`;
         fb.classList.remove('hidden');
         return;
       }
@@ -382,12 +383,12 @@ export function mountPythonSlotBuilder(container, ctx, config) {
         ctx.state.markCompleted(bucket, ch.id);
         ctx.notifyProgress();
         renderAll(states);
-        fb.className = 'rounded-2xl p-4 border-2 bg-emerald-500/20 border-emerald-400 text-ink font-semibold';
-        fb.textContent = `🎉 ${ch.successMsg || 'Perfeito! Código Python executado com sucesso!'}`;
+        fb.className = 'si-feedback si-feedback-success fade-in';
+        fb.innerHTML = `<div class="flex items-start gap-2.5"><span class="text-status-success-ink mt-0.5">${UI_ICONS.check}</span><span>${escapeHtml(ch.successMsg || 'Código Python executado com sucesso!')}</span></div>`;
         if (currentIdx < challenges.length - 1) btnNext.classList.remove('hidden');
       } else {
-        fb.className = 'rounded-2xl p-4 border-2 bg-rose-500/20 border-rose-400 text-ink font-semibold';
-        fb.textContent = '❌ Há lacunas incorretas (destacadas em vermelho). Toque nelas para corrigir.';
+        fb.className = 'si-feedback si-feedback-error fade-in';
+        fb.innerHTML = `<div class="flex items-start gap-2.5"><span class="text-status-error-ink mt-0.5">${UI_ICONS.error}</span><span>Há lacunas incorretas destacadas em vermelho. Toque nelas para corrigir.</span></div>`;
         btnNext.classList.add('hidden');
       }
       fb.classList.remove('hidden');

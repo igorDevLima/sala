@@ -4,12 +4,12 @@ function renderAccessPanel({ attrList, tests, isSolved }) {
   const attrsHtml = attrList
     .map(
       (a) => `
-    <div class="flex items-center justify-between gap-2 bg-code px-3 py-2 rounded-xl border border-line-subtle font-mono text-xs sm:text-sm">
+    <div class="flex items-center justify-between gap-2 bg-code px-3 py-2 rounded-lg border border-line-subtle font-mono text-xs sm:text-sm">
       <div class="flex items-center gap-2">
-        <span>${a.icon}</span>
-        <span class="text-slate-200 font-bold">${escapeHtml(a.name)}</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-accent-light shrink-0"></span>
+        <span class="text-slate-200 font-semibold">${escapeHtml(a.name)}</span>
       </div>
-      <span class="text-xs px-2 py-0.5 rounded-full font-sans font-bold ${a.badgeCls}">${escapeHtml(a.level)}</span>
+      <span class="text-xs px-2 py-0.5 rounded-md font-sans font-semibold ${a.badgeCls}">${escapeHtml(a.level)}</span>
     </div>
   `
     )
@@ -29,12 +29,12 @@ function renderAccessPanel({ attrList, tests, isSolved }) {
     .join('');
 
   return `
-    <div class="bg-surface border border-line-subtle rounded-2xl p-3.5 space-y-2">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-500">Visibilidade dos Atributos</div>
+    <div class="bg-surface border border-line-subtle rounded-xl p-3.5 space-y-2">
+      <div class="text-xs font-semibold uppercase tracking-wider text-status-success-ink">Visibilidade dos atributos</div>
       <div class="space-y-1.5">${attrsHtml}</div>
     </div>
-    <div class="bg-surface border border-line-subtle rounded-2xl p-3.5 space-y-2">
-      <div class="text-xs font-bold uppercase tracking-wider text-ink-2">Simulação de Acesso &amp; Validação</div>
+    <div class="bg-surface border border-line-subtle rounded-xl p-3.5 space-y-2">
+      <div class="text-xs font-semibold uppercase tracking-wider text-ink-2">Simulação de acesso e validação</div>
       <div class="space-y-2">${testsHtml}</div>
     </div>
   `;

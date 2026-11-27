@@ -1,18 +1,10 @@
 import { appState } from './state.js';
 import { getAllSubjects, getSubject } from './registry.js';
-import { showToast } from './utils.js';
-
-const ACCENT_STYLES = {
-  accent: { bg: 'bg-accent/20', text: 'text-accent-light' },
-  emerald: { bg: 'bg-emerald-500/20', text: 'text-emerald-500' },
-  amber: { bg: 'bg-amber-500/20', text: 'text-amber-500' },
-  purple: { bg: 'bg-purple-500/20', text: 'text-purple-500' },
-  rose: { bg: 'bg-rose-500/20', text: 'text-rose-500' },
-};
+import { showToast, escapeHtml, UI_ICONS } from './utils.js';
 
 let activeCleanup = null;
 
-/** Renderiza as abas de matérias no header */
+/** Renderiza as abas de disciplinas no cabeçalho */
 export function renderSubjectNav() {
   const nav = document.getElementById('subject-nav');
   if (!nav) return;
@@ -21,14 +13,22 @@ export function renderSubjectNav() {
   nav.innerHTML = subjects
     .map((subj) => {
       const active = subj.id === appState.subjectId;
+      const label = subj.shortName || subj.name;
       const cls = active
-        ? 'subject-tab touch-btn px-3 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 border-2 bg-accent text-white border-accent-light shadow-md shadow-accent/30'
-        : 'subject-tab touch-btn px-3 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 border-2 bg-surface-2 text-ink-2 border-line-subtle hover:border-line-strong';
+        ? 'subject-tab touch-btn px-3.5 py-2 rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 bg-surface text-ink border border-line-subtle whitespace-nowrap'
+        : 'subject-tab touch-btn px-3.5 py-2 rounded-lg font-medium text-xs sm:text-sm flex items-center justify-center gap-2 text-ink-muted hover:text-ink border border-transparent whitespace-nowrap';
 
       return `
-        <button type="button" data-subject-id="${subj.id}" class="${cls}">
-          ${subj.icon || ''}
-          <span>${subj.name}</span>
+        <button
+          type="button"
+          data-subject-id="${subj.id}"
+          aria-current="${active ? 'page' : 'false'}"
+          title="${escapeHtml(subj.name)}"
+          class="${cls}"
+          ${active ? 'style="box-shadow: var(--shadow-sm);"' : ''}
+        >
+          <span class="${active ? 'text-accent-light' : 'opacity-75'}">${subj.icon || ''}</span>
+          <span>${escapeHtml(label)}</span>
         </button>
       `;
     })
@@ -39,21 +39,43 @@ export function renderSubjectNav() {
   });
 }
 
-/** Atualiza todos os badges de progresso da matéria atual */
+/** Atualiza todos os badges e barras de progresso da disciplina atual */
 export function updateProgressBadges() {
   const subject = getSubject(appState.subjectId);
   if (!subject || !subject.activities) return;
 
+  let totalDone = 0;
+  let totalAll = 0;
+
   subject.activities.forEach((act) => {
-    const badge = document.getElementById(`prog-${act.id}`);
-    if (!badge) return;
     const done = act.getCompletedCount(appState);
     const total = act.getTotal();
-    badge.textContent = `${done}/${total}`;
+    totalDone += done;
+    totalAll += total;
+
+    const badge = document.getElementById(`prog-${act.id}`);
+    if (badge) {
+      badge.textContent = `${done}/${total}`;
+      badge.className =
+        done >= total && total > 0
+          ? 'text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-md si-badge-success'
+          : 'text-[11px] font-semibold tabular-nums px-2 py-0.5 rounded-md bg-surface-2 border border-line-subtle text-ink-muted';
+    }
+
+    const bar = document.getElementById(`prog-bar-${act.id}`);
+    if (bar) {
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      bar.style.width = `${pct}%`;
+    }
   });
+
+  const subjectProg = document.getElementById('subject-progress-pill');
+  if (subjectProg) {
+    subjectProg.textContent = `${totalDone} de ${totalAll} concluídos`;
+  }
 }
 
-/** Seleciona uma matéria e renderiza sua tela (atividades ou "Em Desenvolvimento") */
+/** Seleciona uma disciplina e renderiza seu espaço de trabalho */
 export function selectSubject(subjectId) {
   const subject = getSubject(subjectId) || getAllSubjects()[0];
   if (!subject) return;
@@ -77,9 +99,24 @@ export function selectSubject(subjectId) {
   }
 
   main.innerHTML = `
-    <section class="fade-in space-y-6">
-      <div id="activity-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-      <div id="activity-panel-host" class="bg-surface border border-line-subtle rounded-3xl p-4 sm:p-6 shadow-2xl"></div>
+    <section class="fade-in space-y-4">
+      <!-- Barra de contexto da disciplina -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-ink-muted">
+          <span class="font-semibold text-ink-2">${escapeHtml(subject.name)}</span>
+          <span aria-hidden="true">/</span>
+          <span>${subject.activities.length} módulos práticos</span>
+        </div>
+        <div id="subject-progress-pill" class="text-xs font-semibold tabular-nums px-2.5 py-1 rounded-md bg-surface border border-line-subtle text-ink-2">
+          0 concluídos
+        </div>
+      </div>
+
+      <!-- Seletor horizontal compacto de módulos -->
+      <div id="activity-cards-grid" role="tablist" aria-label="Atividades da disciplina" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+
+      <!-- Palco principal da atividade -->
+      <div id="activity-panel-host" class="si-panel p-4 sm:p-6"></div>
     </section>
   `;
 
@@ -87,7 +124,7 @@ export function selectSubject(subjectId) {
   selectActivity(firstActivityId);
 }
 
-/** Renderiza os cards de seleção de atividade e monta a atividade escolhida */
+/** Renderiza os seletores de atividade e monta a atividade escolhida */
 export function selectActivity(activityId) {
   const subject = getSubject(appState.subjectId);
   if (!subject || !subject.activities?.length) return;
@@ -125,29 +162,60 @@ function renderActivityCards(subject) {
   if (!grid) return;
 
   grid.innerHTML = subject.activities
-    .map((act) => {
+    .map((act, index) => {
       const active = act.id === appState.activityId;
-      const palette = ACCENT_STYLES[act.accent] || ACCENT_STYLES.accent;
       const done = act.getCompletedCount(appState);
       const total = act.getTotal();
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const isComplete = done >= total && total > 0;
 
       const cardCls = active
-        ? 'activity-card touch-btn text-left p-4 rounded-2xl border-2 transition-all flex flex-col justify-between gap-3 bg-surface-2 border-accent shadow-lg shadow-accent/20'
-        : 'activity-card touch-btn text-left p-4 rounded-2xl border-2 transition-all flex flex-col justify-between gap-3 bg-surface border-line-subtle hover:border-line-strong';
+        ? 'activity-card touch-btn relative overflow-hidden text-left px-3.5 py-3 rounded-xl border border-accent bg-surface transition-all flex flex-col justify-between gap-2'
+        : 'activity-card touch-btn relative overflow-hidden text-left px-3.5 py-3 rounded-xl border border-line-subtle bg-surface/60 hover:bg-surface hover:border-line-strong transition-all flex flex-col justify-between gap-2';
+
+      const progCls = isComplete
+        ? 'text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-md si-badge-success'
+        : 'text-[11px] font-semibold tabular-nums px-2 py-0.5 rounded-md bg-surface-2 border border-line-subtle text-ink-muted';
 
       return `
-        <button type="button" data-activity-id="${act.id}" class="${cardCls}">
-          <div class="flex items-start justify-between gap-2">
-            <div class="w-11 h-11 rounded-xl ${palette.bg} ${palette.text} flex items-center justify-center shrink-0">
-              ${act.icon || ''}
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${active ? 'true' : 'false'}"
+          data-activity-id="${act.id}"
+          class="${cardCls}"
+          ${active ? 'style="box-shadow: 0 0 0 1px rgb(var(--accent) / 0.35), var(--shadow-sm);"' : ''}
+        >
+          <div class="flex items-center justify-between gap-2 w-full">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                active ? 'bg-accent/15 text-accent-light' : 'bg-surface-2 text-ink-muted'
+              }">
+                ${act.icon || ''}
+              </span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider truncate ${
+                active ? 'text-accent-light' : 'text-ink-muted'
+              }">
+                Módulo ${index + 1}
+              </span>
             </div>
-            <span id="prog-${act.id}" class="text-xs font-bold px-2.5 py-1 rounded-full bg-surface-2 border border-line-subtle text-ink-2">
+            <span id="prog-${act.id}" class="${progCls}">
               ${done}/${total}
             </span>
           </div>
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider ${palette.text} mb-0.5">${act.subtitle}</div>
-            <div class="font-extrabold text-base text-ink leading-snug">${act.title}</div>
+
+          <div class="font-display font-bold text-sm text-ink leading-snug line-clamp-1">
+            ${escapeHtml(act.title)}
+          </div>
+
+          <div class="w-full h-1 rounded-full bg-surface-2 overflow-hidden">
+            <div
+              id="prog-bar-${act.id}"
+              class="h-full rounded-full transition-all duration-300 ${
+                isComplete ? 'bg-status-success' : 'bg-accent'
+              }"
+              style="width: ${pct}%"
+            ></div>
           </div>
         </button>
       `;
@@ -163,26 +231,26 @@ function renderComingSoon(main, subject) {
   const defaultSubject = getAllSubjects().find((s) => s.activities?.length > 0);
   main.innerHTML = `
     <section class="fade-in">
-      <div class="max-w-2xl mx-auto mt-8 bg-surface border border-line-subtle rounded-3xl p-8 sm:p-12 text-center shadow-2xl">
-        <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500">
-          <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <div class="max-w-xl mx-auto mt-8 si-panel p-8 sm:p-10 text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-xl bg-surface-2 border border-line-subtle flex items-center justify-center text-status-warn-ink">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <span class="inline-block px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-500 font-bold text-sm mb-3">
-          Em Desenvolvimento
-        </span>
-        <h2 class="text-3xl font-extrabold text-ink mb-3">${subject.name}</h2>
-        <p class="text-ink-2 text-lg mb-8 leading-relaxed">
-          ${subject.description || 'As atividades interativas desta matéria serão adicionadas em breve.'}
-        </p>
+        <div class="space-y-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-md si-badge-warn font-semibold text-xs uppercase tracking-wider">
+            Em desenvolvimento
+          </span>
+          <h2 class="font-display text-2xl font-bold text-ink">${escapeHtml(subject.name)}</h2>
+          <p class="text-ink-2 text-sm sm:text-base leading-relaxed">
+            ${escapeHtml(subject.description || 'As atividades interativas desta disciplina serão adicionadas em breve.')}
+          </p>
+        </div>
         ${
           defaultSubject
-            ? `<button id="btn-back-default" type="button" class="touch-btn px-8 py-4 rounded-2xl bg-accent hover:bg-accent-dark text-white font-extrabold text-lg shadow-lg shadow-accent/30 inline-flex items-center gap-3">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-                Voltar para ${defaultSubject.name}
+            ? `<button id="btn-back-default" type="button" class="touch-btn si-btn si-btn-primary si-btn-lg">
+                ${UI_ICONS.arrowRight.replace('M13 7l5 5m0 0l-5 5m5-5H6', 'M11 17l-5-5m0 0l5-5m-5 5h12')}
+                Voltar para ${escapeHtml(defaultSubject.shortName || defaultSubject.name)}
               </button>`
             : ''
         }

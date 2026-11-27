@@ -1,4 +1,4 @@
-import { escapeHtml } from '../../../../core/utils.js';
+import { escapeHtml, UI_ICONS } from '../../../../core/utils.js';
 import { highlightPython, renderStepButtons } from '../../utils.js';
 import { POLY_ARENA_SCENARIOS } from './data.js';
 
@@ -12,58 +12,61 @@ export function mountPolyArena(container, ctx) {
   container.innerHTML = `
     <div class="space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div data-role="steps" class="flex flex-wrap items-center gap-2"></div>
-        <button type="button" data-action="answer"
-          class="touch-btn px-4 py-2 rounded-xl bg-surface-2 hover:opacity-90 border border-amber-500/40 text-amber-500 font-bold text-sm">
-          Simular Tudo (Professor)
+        <div data-role="steps" class="flex flex-wrap items-center gap-1.5"></div>
+        <button type="button" data-action="answer" class="touch-btn si-btn si-btn-teacher">
+          ${UI_ICONS.teacher}
+          <span>Simular tudo</span>
         </button>
       </div>
 
-      <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4">
-        <div data-role="badge" class="text-xs font-bold uppercase tracking-wider text-purple-500 mb-1"></div>
-        <h3 data-role="title" class="text-xl font-extrabold text-ink mb-1"></h3>
-        <p data-role="desc" class="text-ink-2 text-sm sm:text-base"></p>
+      <div class="si-subpanel p-4 space-y-1">
+        <div data-role="badge" class="text-xs font-semibold uppercase tracking-wider text-accent-light"></div>
+        <h3 data-role="title" class="font-display text-lg sm:text-xl font-bold text-ink"></h3>
+        <p data-role="desc" class="text-ink-2 text-sm leading-relaxed"></p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-6 space-y-4">
-          <div class="text-sm font-bold text-ink-2">1. Toque nas classes para adicionar objetos à lista <code class="font-mono text-purple-400">fila</code>:</div>
-          <div data-role="variants" class="space-y-3"></div>
+        <div class="lg:col-span-6 space-y-3">
+          <div class="text-sm font-semibold text-ink">1. Toque nas classes para adicionar objetos à lista <code class="font-mono text-accent-light">fila</code>:</div>
+          <div data-role="variants" class="space-y-2.5"></div>
         </div>
 
         <div class="lg:col-span-6 space-y-4">
-          <div class="bg-code border-2 border-line-subtle rounded-2xl overflow-hidden">
-            <div class="bg-surface-2 px-4 py-2 border-b border-line-subtle font-mono text-xs text-ink-2 font-bold">
-              loop_polimorfico.py
+          <div class="si-code-shell">
+            <div class="si-code-bar">
+              <div class="flex items-center gap-2">
+                ${UI_ICONS.fileCode}
+                <span class="font-mono text-xs text-slate-200 font-semibold">loop_polimorfico.py</span>
+              </div>
             </div>
             <pre data-role="loop-code" class="p-4 font-mono text-xs sm:text-sm overflow-x-auto"></pre>
           </div>
 
-          <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4 space-y-3">
+          <div class="si-subpanel p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-bold text-ink-2">2. Fila de Objetos (<span data-role="queue-count">0</span>/5):</span>
-              <button type="button" data-action="clear-queue"
-                class="px-3 py-1 rounded-lg bg-surface border border-line-strong text-xs font-bold text-ink-2 hover:text-ink">
-                ↺ Esvaziar Fila
+              <span class="text-sm font-semibold text-ink">2. Fila de objetos (<span data-role="queue-count" class="tabular-nums">0</span>/5)</span>
+              <button type="button" data-action="clear-queue" class="si-btn si-btn-secondary px-2.5 py-1 text-xs">
+                ${UI_ICONS.reset}
+                <span>Esvaziar</span>
               </button>
             </div>
-            <div data-role="queue-pills" class="flex flex-wrap gap-2 min-h-[44px]"></div>
-            <button type="button" data-action="run-loop"
-              class="touch-btn w-full px-6 py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-base shadow-lg shadow-purple-600/25">
-              ▶ Executar Loop Polimórfico
+            <div data-role="queue-pills" class="flex flex-wrap gap-2 min-h-[42px]"></div>
+            <button type="button" data-action="run-loop" class="touch-btn si-btn si-btn-primary si-btn-lg w-full">
+              ${UI_ICONS.play}
+              <span>Executar loop polimórfico</span>
             </button>
           </div>
 
-          <div class="bg-code border-2 border-line-subtle rounded-2xl p-4 space-y-2">
-            <div class="text-slate-400 font-mono text-xs uppercase font-bold">Saída do Terminal Python</div>
+          <div class="si-code-shell p-4 space-y-2">
+            <div class="text-slate-400 font-mono text-xs uppercase font-semibold tracking-wider">Saída do terminal Python</div>
             <div data-role="trace" class="space-y-1.5 font-mono text-xs sm:text-sm"></div>
           </div>
 
-          <div data-role="win-banner" class="hidden rounded-2xl p-4 border-2 bg-emerald-500/20 border-emerald-400 text-ink font-semibold flex flex-wrap items-center justify-between gap-3 fade-in">
-            <span>🎉 Excelente! Você comprovou o polimorfismo com múltiplas classes!</span>
-            <button type="button" data-action="next"
-              class="touch-btn px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm">
-              Próximo Cenário →
+          <div data-role="win-banner" class="hidden si-feedback si-feedback-success flex flex-wrap items-center justify-between gap-3 fade-in">
+            <span class="font-semibold">Polimorfismo comprovado com múltiplas classes!</span>
+            <button type="button" data-action="next" class="touch-btn si-btn si-btn-success">
+              <span>Próximo cenário</span>
+              ${UI_ICONS.arrowRight}
             </button>
           </div>
         </div>
@@ -96,19 +99,19 @@ export function mountPolyArena(container, ctx) {
       idx,
       ctx.state,
       POO_POLY_ARENA_BUCKET,
-      'bg-purple-600 text-white border-purple-400'
+      'bg-accent text-white border-accent'
     );
 
     el('variants').innerHTML = sc.variants
       .map(
         (v) => `
       <button type="button" data-add-variant="${v.id}"
-        class="touch-btn w-full text-left p-3.5 rounded-2xl border-2 border-line-strong bg-surface hover:border-purple-400 transition-all space-y-2">
+        class="touch-btn w-full text-left p-3.5 rounded-xl border border-line-subtle bg-surface hover:border-accent-light transition-all space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-mono font-extrabold text-sm sm:text-base text-ink">${v.icon} ${escapeHtml(v.className)}</span>
-          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${v.colorCls}">${escapeHtml(v.tag)}</span>
+          <span class="font-mono font-bold text-sm sm:text-base text-ink">${escapeHtml(v.className)}</span>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md border ${v.colorCls}">${escapeHtml(v.tag)}</span>
         </div>
-        <pre class="bg-code rounded-xl p-2.5 font-mono text-xs overflow-x-auto">${highlightPython(v.snippet)}</pre>
+        <pre class="bg-code rounded-lg p-2.5 font-mono text-xs overflow-x-auto">${highlightPython(v.snippet)}</pre>
       </button>
     `
       )
@@ -123,9 +126,9 @@ export function mountPolyArena(container, ctx) {
         .map(
           (v, qi) => `
         <button type="button" data-remove-q="${qi}"
-          class="px-3 py-1.5 rounded-xl border font-mono text-xs font-bold ${v.colorCls}"
+          class="px-3 py-1.5 rounded-lg border font-mono text-xs font-semibold ${v.colorCls}"
           title="Toque para remover">
-          ${v.icon} ${escapeHtml(v.className)} ✕
+          ${escapeHtml(v.className)} ×
         </button>
       `
         )
@@ -133,14 +136,14 @@ export function mountPolyArena(container, ctx) {
     }
 
     if (executionTrace.length === 0) {
-      el('trace').innerHTML = '<div class="text-slate-400">&gt;&gt;&gt; # Clique em "Executar Loop Polimórfico"</div>';
+      el('trace').innerHTML = '<div class="text-slate-400">&gt;&gt;&gt; # Clique em "Executar loop polimórfico"</div>';
     } else {
       el('trace').innerHTML = executionTrace
         .map(
           (row, i) => `
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 fade-in">
+        <div class="bg-code-2 border border-white/5 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2 fade-in">
           <span class="text-slate-400 text-xs">#${i + 1} (${escapeHtml(row.className)})</span>
-          <span class="text-emerald-300 font-bold">${escapeHtml(row.output)}</span>
+          <span class="text-emerald-300 font-semibold">${escapeHtml(row.output)}</span>
         </div>
       `
         )
@@ -155,7 +158,7 @@ export function mountPolyArena(container, ctx) {
   function runSimulation() {
     const sc = POLY_ARENA_SCENARIOS[idx];
     if (queue.length === 0) {
-      ctx.showToast('Adicione pelo menos 1 objeto na fila antes de executar!', 'warn');
+      ctx.showToast('Adicione pelo menos 1 objeto na fila antes de executar.', 'warn');
       return;
     }
 
@@ -166,7 +169,7 @@ export function mountPolyArena(container, ctx) {
       ctx.state.markCompleted(POO_POLY_ARENA_BUCKET, sc.id);
       ctx.notifyProgress();
     } else {
-      ctx.showToast('Dica: adicione pelo menos 2 classes DIFERENTES na fila para ver o polimorfismo!', 'info');
+      ctx.showToast('Dica: adicione pelo menos 2 classes diferentes na fila para observar o polimorfismo.', 'info');
     }
     render();
   }

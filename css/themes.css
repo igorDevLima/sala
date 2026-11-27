@@ -5,71 +5,97 @@
    2. Registre o tema no array THEMES em js/core/theme.js.
    ============================================================================ */
 
-/* Tema Escuro (Padrão para lousa em sala com pouca luz) */
+/* Tema Escuro (Obsidian Studio — padrão para sala com pouca luz) */
 [data-theme="dark"] {
   color-scheme: dark;
 }
 
-/* Tema Claro (Otimizado para projetores em salas muito iluminadas) */
+/* Tema Claro (Paper & Ink — otimizado para salas bem iluminadas e leitura editorial) */
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg-app: 241 245 249;         /* #f1f5f9 */
-  --bg-surface: 255 255 255;     /* #ffffff */
-  --bg-surface-2: 226 232 240;   /* #e2e8f0 */
-  --bg-code: 15 23 42;           /* #0f172a - mantém código legível em fundo escuro */
+  --bg-app: 246 245 241;           /* #f6f5f1 */
+  --bg-surface: 255 255 255;       /* #ffffff */
+  --bg-surface-2: 238 236 229;     /* #eeece5 */
+  --bg-hover: 229 226 217;         /* #e5e2d9 */
+  --bg-code: 15 20 28;             /* #0f141c - mantém código sempre em alto contraste */
+  --bg-code-2: 24 31 43;           /* #181f2b */
 
-  --border-subtle: 203 213 225;  /* #cbd5e1 */
-  --border-strong: 148 163 184;  /* #94a3b8 */
+  --border-subtle: 219 216 207;    /* #dbd8cf */
+  --border-strong: 179 175 164;    /* #b3afa4 */
 
-  --text-primary: 15 23 42;      /* #0f172a */
-  --text-secondary: 51 65 85;    /* #334155 */
-  --text-muted: 100 116 139;     /* #64748b */
+  --text-primary: 20 24 31;        /* #14181f */
+  --text-secondary: 68 76 90;      /* #444c5a */
+  --text-muted: 105 113 128;       /* #697180 */
 
-  --accent: 37 99 235;           /* #2563eb */
-  --accent-light: 29 78 216;     /* #1d4ed8 - contraste adequado em fundo claro */
-  --accent-dark: 30 64 175;      /* #1e40af */
+  --accent: 29 78 216;             /* #1d4ed8 */
+  --accent-light: 29 78 216;       /* #1d4ed8 - contraste AA/AAA em superfície clara */
+  --accent-dark: 30 58 138;        /* #1e3a8a */
 
-  --code-accent: 125 211 252;    /* #7dd3fc */
+  --code-accent: 125 211 252;      /* #7dd3fc */
 
-  --slot-bg: rgba(30, 41, 59, 0.95);
-  --slot-border: #94a3b8;
+  --status-success: 5 150 105;     /* #059669 */
+  --status-success-ink: 4 120 87;  /* #047857 */
+  --status-warn: 217 119 6;        /* #d97706 */
+  --status-warn-ink: 180 83 9;     /* #b45309 */
+  --status-error: 225 29 72;       /* #e11d48 */
+  --status-error-ink: 190 18 60;   /* #be123c */
+  --status-info-ink: 29 78 216;    /* #1d4ed8 */
+
+  --slot-bg: rgba(28, 36, 48, 0.95);
+  --slot-border: #8b98ad;
   --slot-text: #cbd5e1;
   --slot-filled-bg: #1d4ed8;
   --slot-filled-text: #ffffff;
 
-  --scrollbar-track: #e2e8f0;
-  --scrollbar-thumb: #94a3b8;
-  --scrollbar-thumb-hover: #64748b;
+  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.05);
+  --shadow-md: 0 8px 24px rgba(20, 24, 31, 0.08);
+
+  --scrollbar-track: #eeece5;
+  --scrollbar-thumb: #c4c0b5;
+  --scrollbar-thumb-hover: #9d988b;
 }
 
-/* Tema Alto Contraste (Acessibilidade / Lousas com baixo contraste nativo) */
+/* Tema Alto Contraste (Acessibilidade / Projetores de baixo contraste) */
 [data-theme="contrast"] {
   color-scheme: dark;
 
-  --bg-app: 0 0 0;               /* #000000 */
-  --bg-surface: 10 10 10;        /* #0a0a0a */
-  --bg-surface-2: 24 24 27;      /* #18181b */
-  --bg-code: 0 0 0;              /* #000000 */
+  --bg-app: 0 0 0;                 /* #000000 */
+  --bg-surface: 12 12 14;          /* #0c0c0e */
+  --bg-surface-2: 24 24 27;        /* #18181b */
+  --bg-hover: 39 39 42;            /* #27272a */
+  --bg-code: 0 0 0;                /* #000000 */
+  --bg-code-2: 20 20 24;           /* #141418 */
 
-  --border-subtle: 161 161 170;  /* #a1a1aa */
-  --border-strong: 250 204 21;   /* #facc15 */
+  --border-subtle: 161 161 170;    /* #a1a1aa */
+  --border-strong: 250 204 21;     /* #facc15 */
 
-  --text-primary: 255 255 255;   /* #ffffff */
-  --text-secondary: 244 244 245; /* #f4f4f5 */
-  --text-muted: 212 212 216;     /* #d4d4d8 */
+  --text-primary: 255 255 255;     /* #ffffff */
+  --text-secondary: 244 244 245;   /* #f4f4f5 */
+  --text-muted: 212 212 216;       /* #d4d4d8 */
 
-  --accent: 234 179 8;           /* #eab308 - amarelo forte */
-  --accent-light: 250 204 21;    /* #facc15 */
-  --accent-dark: 202 138 4;      /* #ca8a04 */
+  --accent: 234 179 8;             /* #eab308 */
+  --accent-light: 250 204 21;      /* #facc15 */
+  --accent-dark: 202 138 4;        /* #ca8a04 */
 
-  --code-accent: 103 232 249;    /* #67e8f9 */
+  --code-accent: 103 232 249;      /* #67e8f9 */
+
+  --status-success: 34 197 94;
+  --status-success-ink: 74 222 128;
+  --status-warn: 250 204 21;
+  --status-warn-ink: 253 224 71;
+  --status-error: 244 63 94;
+  --status-error-ink: 253 164 175;
+  --status-info-ink: 250 204 21;
 
   --slot-bg: #18181b;
   --slot-border: #facc15;
   --slot-text: #fef08a;
   --slot-filled-bg: #854d0e;
   --slot-filled-text: #ffffff;
+
+  --shadow-sm: none;
+  --shadow-md: 0 0 0 1px rgba(250, 204, 21, 0.35);
 
   --scrollbar-track: #000000;
   --scrollbar-thumb: #facc15;

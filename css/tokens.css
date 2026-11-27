@@ -1,34 +1,48 @@
 /* ============================================================================
-   TOKENS BASE (Tema padrão: Dark)
+   TOKENS BASE (Tema padrão: Dark — Obsidian Studio)
    Valores RGB separados por espaço para suportar modificadores de opacidade
    no Tailwind (ex: bg-surface/90, border-accent/40).
    ============================================================================ */
 :root {
-  --bg-app: 11 17 32;            /* #0b1120 */
-  --bg-surface: 15 23 42;        /* #0f172a */
-  --bg-surface-2: 30 41 59;      /* #1e293b */
-  --bg-code: 2 6 23;             /* #020617 */
+  --bg-app: 13 17 23;              /* #0d1117 */
+  --bg-surface: 20 25 34;          /* #141922 */
+  --bg-surface-2: 28 34 46;        /* #1c222e */
+  --bg-hover: 36 44 58;            /* #242c3a */
+  --bg-code: 10 13 18;             /* #0a0d12 */
+  --bg-code-2: 22 27 36;           /* #161b24 */
 
-  --border-subtle: 51 65 85;     /* #334155 */
-  --border-strong: 71 85 105;    /* #475569 */
+  --border-subtle: 40 48 64;       /* #283040 */
+  --border-strong: 62 74 96;       /* #3e4a60 */
 
-  --text-primary: 248 250 252;   /* #f8fafc */
-  --text-secondary: 203 213 225; /* #cbd5e1 */
-  --text-muted: 148 163 184;     /* #94a3b8 */
+  --text-primary: 243 245 248;     /* #f3f5f8 */
+  --text-secondary: 186 196 212;   /* #bac4d4 */
+  --text-muted: 132 145 166;       /* #8491a6 */
 
-  --accent: 56 128 255;          /* #3880ff */
-  --accent-light: 92 154 255;    /* #5c9aff */
-  --accent-dark: 37 99 235;      /* #2563eb */
+  --accent: 47 111 237;            /* #2f6fed */
+  --accent-light: 96 152 255;      /* #6098ff */
+  --accent-dark: 34 88 204;        /* #2258cc */
 
-  --code-accent: 125 211 252;    /* #7dd3fc */
+  --code-accent: 125 211 252;      /* #7dd3fc */
 
-  --slot-bg: rgba(30, 41, 59, 0.9);
-  --slot-border: #64748b;
-  --slot-text: #94a3b8;
-  --slot-filled-bg: #1e3a8a;
-  --slot-filled-text: #e0f2fe;
+  /* Tokens semânticos de feedback (adaptados por tema) */
+  --status-success: 16 185 129;    /* #10b981 */
+  --status-success-ink: 110 231 183;
+  --status-warn: 245 158 11;       /* #f59e0b */
+  --status-warn-ink: 252 211 77;
+  --status-error: 244 63 94;       /* #f43f5e */
+  --status-error-ink: 253 164 175;
+  --status-info-ink: 147 197 253;
 
-  --scrollbar-track: #0f172a;
-  --scrollbar-thumb: #334155;
-  --scrollbar-thumb-hover: #475569;
+  --slot-bg: rgba(28, 34, 46, 0.92);
+  --slot-border: #52607a;
+  --slot-text: #9aa7bd;
+  --slot-filled-bg: #1b366d;
+  --slot-filled-text: #e8f1ff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.28);
+
+  --scrollbar-track: #0d1117;
+  --scrollbar-thumb: #2b3445;
+  --scrollbar-thumb-hover: #3e4a60;
 }

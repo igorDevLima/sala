@@ -19,7 +19,7 @@ processar_lote(fila, 100)`,
         tag: 'Herda de Pagamento',
         snippet: 'def pagar(self, v):\n    return f"Pix: R$ {v:.2f} instantâneo (0% taxa)"',
         output: 'Pix: R$ 100.00 instantâneo (0% taxa)',
-        colorCls: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-400',
+        colorCls: 'si-badge-success',
       },
       {
         id: 'cartao',
@@ -28,7 +28,7 @@ processar_lote(fila, 100)`,
         tag: 'Herda de Pagamento',
         snippet: 'def pagar(self, v):\n    return f"Cartão: R$ {v * 1.05:.2f} (5% taxa)"',
         output: 'Cartão: R$ 105.00 (5% taxa)',
-        colorCls: 'border-accent/50 bg-accent/15 text-accent-light',
+        colorCls: 'si-badge-accent',
       },
       {
         id: 'boleto',
@@ -37,7 +37,7 @@ processar_lote(fila, 100)`,
         tag: 'Herda de Pagamento',
         snippet: 'def pagar(self, v):\n    return f"Boleto: R$ {v:.2f} (compensa em 2 dias)"',
         output: 'Boleto: R$ 100.00 (compensa em 2 dias)',
-        colorCls: 'border-amber-500/50 bg-amber-500/15 text-amber-400',
+        colorCls: 'si-badge-warn',
       },
     ],
   },
@@ -59,7 +59,7 @@ notificar_todos(fila, "Aula começou!")`,
         tag: 'Classe independente',
         snippet: 'def enviar(self, msg):\n    return f"[SMTP] E-mail: {msg}"',
         output: '[SMTP] E-mail: Aula começou!',
-        colorCls: 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300',
+        colorCls: 'si-badge-accent',
       },
       {
         id: 'sms',
@@ -68,7 +68,7 @@ notificar_todos(fila, "Aula começou!")`,
         tag: 'Classe independente',
         snippet: 'def enviar(self, msg):\n    return f"[Operadora] SMS: {msg}"',
         output: '[Operadora] SMS: Aula começou!',
-        colorCls: 'border-purple-500/50 bg-purple-500/15 text-purple-400',
+        colorCls: 'si-badge-success',
       },
       {
         id: 'webhook',
@@ -77,7 +77,7 @@ notificar_todos(fila, "Aula começou!")`,
         tag: 'Classe independente',
         snippet: 'def enviar(self, msg):\n    return f"[Webhook] @todos {msg}"',
         output: '[Webhook] @todos Aula começou!',
-        colorCls: 'border-rose-500/50 bg-rose-500/15 text-rose-400',
+        colorCls: 'si-badge-error',
       },
     ],
   },
@@ -96,7 +96,7 @@ notificar_todos(fila, "Aula começou!")`,
         tag: 'Implementa Forma(ABC)',
         snippet: 'def calcular_area(self):\n    return round(3.14 * self.r ** 2, 2)',
         output: 'Circulo: 28.26',
-        colorCls: 'border-amber-500/50 bg-amber-500/15 text-amber-400',
+        colorCls: 'si-badge-warn',
       },
       {
         id: 'retangulo',
@@ -105,7 +105,7 @@ notificar_todos(fila, "Aula começou!")`,
         tag: 'Implementa Forma(ABC)',
         snippet: 'def calcular_area(self):\n    return self.larg * self.alt',
         output: 'Retangulo: 20',
-        colorCls: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-400',
+        colorCls: 'si-badge-success',
       },
       {
         id: 'triangulo',
@@ -114,7 +114,7 @@ notificar_todos(fila, "Aula começou!")`,
         tag: 'Implementa Forma(ABC)',
         snippet: 'def calcular_area(self):\n    return (self.base * self.alt) / 2',
         output: 'Triangulo: 12.0',
-        colorCls: 'border-purple-500/50 bg-purple-500/15 text-purple-400',
+        colorCls: 'si-badge-accent',
       },
     ],
   },
@@ -141,8 +141,8 @@ export const POLY_BUILDER_CHALLENGES = [
     successMsg: 'Sem nenhum if/elif! O Python resolve falar() dinamicamente conforme cada objeto.',
     renderVisual(slots, isSolved) {
       return `
-        <div class="bg-surface border border-line-subtle rounded-2xl p-3.5 space-y-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-purple-400">Despacho Dinâmico em Tempo de Execução</div>
+        <div class="bg-surface border border-line-subtle rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent-light">Despacho dinâmico em tempo de execução</div>
           <div class="space-y-1.5 font-mono text-xs">
             <div class="bg-code px-3 py-2 rounded-lg text-slate-300">
               1º item (${escapeHtml(slots[0] || '???')}) ➔ <span class="text-emerald-300">${isSolved ? '"Miau!"' : '...'}</span>
@@ -175,8 +175,8 @@ export const POLY_BUILDER_CHALLENGES = [
     successMsg: 'Se alguém tentar Forma() direto, o Python agora lança TypeError protegendo o contrato!',
     renderVisual(slots, isSolved) {
       return `
-        <div class="bg-surface border border-line-subtle rounded-2xl p-3.5 space-y-2.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-purple-400">Verificação do Contrato ABC</div>
+        <div class="bg-surface border border-line-subtle rounded-xl p-3.5 space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent-light">Verificação do contrato ABC</div>
           <div class="bg-code rounded-xl p-3 font-mono text-xs space-y-1.5">
             <div class="text-slate-300">&gt;&gt;&gt; f = Forma()</div>
             <div class="${isSolved ? 'text-rose-400' : 'text-slate-500'}">${
@@ -214,10 +214,10 @@ export const POLY_BUILDER_CHALLENGES = [
     renderVisual(slots, isSolved) {
       const chosen = slots[2] === 'Aguia()' ? 'Águia planando!' : 'Avião decolando!';
       return `
-        <div class="bg-surface border border-line-subtle rounded-2xl p-3.5 space-y-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-purple-400">Tipagem Dinâmica (Duck Typing)</div>
+        <div class="bg-surface border border-line-subtle rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent-light">Tipagem dinâmica (Duck Typing)</div>
           <p class="text-xs text-ink-2">
-            Aguia e Aviao não compartilham superclasse, mas ambos respondem a <code class="font-mono text-purple-400">.voar()</code>.
+            Aguia e Aviao não compartilham superclasse, mas ambos respondem a <code class="font-mono text-accent-light">.voar()</code>.
           </p>
           <div class="bg-code rounded-xl p-3 font-mono text-xs">
             <div class="text-slate-400">&gt;&gt;&gt; iniciar_voo(${escapeHtml(slots[2] || '...')})</div>
@@ -247,8 +247,8 @@ export const POLY_BUILDER_CHALLENGES = [
     successMsg: 'Polimorfismo de operador! Agora "+" funciona perfeitamente com seus objetos Vetor2D.',
     renderVisual(slots, isSolved) {
       return `
-        <div class="bg-surface border border-line-subtle rounded-2xl p-3.5 space-y-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-purple-400">Dunder Method (__add__)</div>
+        <div class="bg-surface border border-line-subtle rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent-light">Dunder Method (__add__)</div>
           <div class="bg-code rounded-xl p-3 font-mono text-xs space-y-1">
             <div class="text-slate-300">v1 + v2  ➔  v1.__add__(v2)</div>
             <div class="${isSolved ? 'text-emerald-300 font-bold' : 'text-slate-500'}">

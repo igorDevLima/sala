@@ -1,3 +1,4 @@
+import { UI_ICONS } from '../../../../core/utils.js';
 import { FLEX_CHALLENGES, FLEX_OPTIONS } from './data.js';
 
 const FLEX_BUCKET = 'flexbox';
@@ -7,7 +8,7 @@ export default {
   subtitle: 'Atividade 3 • Layout',
   title: 'CSS Flexbox na Prática',
   accent: 'amber',
-  icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+  icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
   </svg>`,
 
@@ -25,76 +26,82 @@ export default {
 
     container.innerHTML = `
       <div class="space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line-subtle pb-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-ink">CSS Flexbox na Prática</h2>
-            <p class="text-ink-muted text-sm sm:text-base">Alinhe os blocos coloridos exatamente sobre as zonas-alvo tracejadas usando as propriedades Flexbox.</p>
+        <div class="flex flex-wrap items-start sm:items-center justify-between gap-3 border-b border-line-subtle pb-4">
+          <div class="space-y-0.5">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-ink tracking-tight">CSS Flexbox na Prática</h2>
+            <p class="text-ink-muted text-sm">Alinhe os blocos numerados sobre as zonas-alvo usando propriedades Flexbox.</p>
           </div>
-          <button type="button" data-action="answer"
-            class="touch-btn px-4 py-2 rounded-xl bg-surface-2 hover:opacity-90 border border-amber-500/40 text-amber-500 font-bold text-sm">
-            Gabarito (Professor)
+          <button type="button" data-action="answer" class="touch-btn si-btn si-btn-teacher">
+            ${UI_ICONS.teacher}
+            <span>Gabarito</span>
           </button>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div data-role="steps" class="flex flex-wrap items-center gap-2"></div>
-          <button type="button" data-action="reset"
-            class="touch-btn px-4 py-2 rounded-xl bg-surface-2 hover:opacity-90 border border-line-strong text-ink font-bold text-sm">
-            ↺ Resetar Controles
+          <div data-role="steps" class="flex flex-wrap items-center gap-1.5"></div>
+          <button type="button" data-action="reset" class="touch-btn si-btn si-btn-secondary">
+            ${UI_ICONS.reset}
+            <span>Resetar controles</span>
           </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-7 space-y-4">
-            <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="si-subpanel p-4 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div data-role="badge" class="text-xs font-bold uppercase tracking-wider text-amber-500"></div>
-                <h3 data-role="title" class="text-lg sm:text-xl font-extrabold text-ink"></h3>
+                <div data-role="badge" class="text-xs font-semibold uppercase tracking-wider text-accent-light"></div>
+                <h3 data-role="title" class="font-display text-base sm:text-lg font-bold text-ink"></h3>
               </div>
-              <div data-role="pill" class="px-4 py-1.5 rounded-full bg-surface border border-line-strong text-ink-2 font-bold text-sm">
-                Ajuste o Flexbox...
+              <div data-role="pill" class="px-3 py-1 rounded-md bg-surface border border-line-subtle text-ink-2 font-semibold text-xs sm:text-sm">
+                Ajuste o Flexbox
               </div>
             </div>
 
-            <div class="relative w-full h-[320px] sm:h-[360px] bg-code border-2 border-line-subtle rounded-2xl p-4 overflow-hidden shadow-inner">
+            <div class="si-code-shell relative w-full h-[300px] sm:h-[340px] p-4 overflow-hidden">
               <div data-role="target-layer" class="absolute inset-4 flex gap-3 pointer-events-none">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-4 border-dashed border-emerald-400/70 bg-emerald-500/10 flex items-center justify-center font-extrabold text-emerald-300/70 text-lg shrink-0">1</div>
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-4 border-dashed border-emerald-400/70 bg-emerald-500/10 flex items-center justify-center font-extrabold text-emerald-300/70 text-lg shrink-0">2</div>
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-4 border-dashed border-emerald-400/70 bg-emerald-500/10 flex items-center justify-center font-extrabold text-emerald-300/70 text-lg shrink-0">3</div>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 border-dashed border-emerald-400/65 bg-emerald-500/10 flex items-center justify-center font-mono font-bold text-emerald-300/75 text-base shrink-0">1</div>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 border-dashed border-emerald-400/65 bg-emerald-500/10 flex items-center justify-center font-mono font-bold text-emerald-300/75 text-base shrink-0">2</div>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 border-dashed border-emerald-400/65 bg-emerald-500/10 flex items-center justify-center font-mono font-bold text-emerald-300/75 text-base shrink-0">3</div>
               </div>
 
               <div data-role="user-layer" class="relative w-full h-full flex gap-3 transition-all duration-300">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 border-2 border-blue-300/70 shadow-lg flex items-center justify-center font-extrabold text-white text-2xl shrink-0">1</div>
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 border-2 border-amber-200/70 shadow-lg flex items-center justify-center font-extrabold text-white text-2xl shrink-0">2</div>
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-purple-500 to-fuchsia-600 border-2 border-purple-200/70 shadow-lg flex items-center justify-center font-extrabold text-white text-2xl shrink-0">3</div>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#2f6fed] border border-white/25 shadow-sm flex items-center justify-center font-display font-bold text-white text-xl shrink-0">1</div>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#0d9488] border border-white/25 shadow-sm flex items-center justify-center font-display font-bold text-white text-xl shrink-0">2</div>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#d97706] border border-white/25 shadow-sm flex items-center justify-center font-display font-bold text-white text-xl shrink-0">3</div>
               </div>
             </div>
 
-            <div data-role="win-banner" class="hidden bg-emerald-500/20 border-2 border-emerald-400 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 fade-in">
-              <div class="text-ink font-bold text-base">🎉 Perfeito! Os blocos alinharam exatamente sobre os alvos!</div>
-              <button type="button" data-action="next"
-                class="touch-btn px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base">
-                Próximo Desafio →
+            <div data-role="win-banner" class="hidden si-feedback si-feedback-success flex flex-wrap items-center justify-between gap-3 fade-in">
+              <div class="flex items-center gap-2 font-semibold">
+                <span class="text-status-success-ink">${UI_ICONS.check}</span>
+                <span>Alinhamento concluído com sucesso!</span>
+              </div>
+              <button type="button" data-action="next" class="touch-btn si-btn si-btn-success">
+                <span>Próximo desafio</span>
+                ${UI_ICONS.arrowRight}
               </button>
             </div>
 
-            <div class="bg-code border border-line-subtle rounded-2xl p-4 font-mono text-sm sm:text-base">
-              <div class="text-slate-400 text-xs mb-1">/* Código CSS atualizado em tempo real */</div>
-              <pre data-role="live-css" class="leading-relaxed text-code-ink whitespace-pre-wrap"></pre>
+            <div class="si-code-shell">
+              <div class="si-code-bar">
+                <span class="font-mono text-xs text-slate-300 font-semibold">layout.css</span>
+                <span class="text-xs text-slate-400">Gerado em tempo real</span>
+              </div>
+              <pre data-role="live-css" class="p-4 font-mono text-sm leading-relaxed text-code-ink whitespace-pre-wrap"></pre>
             </div>
           </div>
 
-          <div class="lg:col-span-5 space-y-4">
-            <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4 space-y-3">
-              <div class="font-mono text-sm font-bold text-amber-500">flex-direction:</div>
+          <div class="lg:col-span-5 space-y-3">
+            <div class="si-subpanel p-4 space-y-2.5">
+              <div class="font-mono text-xs sm:text-sm font-bold text-status-warn-ink">flex-direction</div>
               <div data-ctrl="flexDirection" class="grid grid-cols-2 gap-2"></div>
             </div>
-            <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4 space-y-3">
-              <div class="font-mono text-sm font-bold text-accent-light">justify-content:</div>
+            <div class="si-subpanel p-4 space-y-2.5">
+              <div class="font-mono text-xs sm:text-sm font-bold text-accent-light">justify-content</div>
               <div data-ctrl="justifyContent" class="grid grid-cols-2 gap-2"></div>
             </div>
-            <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4 space-y-3">
-              <div class="font-mono text-sm font-bold text-emerald-500">align-items:</div>
+            <div class="si-subpanel p-4 space-y-2.5">
+              <div class="font-mono text-xs sm:text-sm font-bold text-status-success-ink">align-items</div>
               <div data-ctrl="alignItems" class="grid grid-cols-2 gap-2"></div>
             </div>
           </div>
@@ -143,19 +150,19 @@ export default {
       el('steps').innerHTML = FLEX_CHALLENGES.map((c, i) => {
         const done = ctx.state.isCompleted(FLEX_BUCKET, c.id);
         const active = i === idx;
-        let cls = 'touch-btn px-4 py-2 rounded-xl font-bold text-sm border-2 ';
-        if (active) cls += 'bg-amber-500 text-slate-950 border-amber-300';
-        else if (done) cls += 'bg-emerald-500/20 text-emerald-500 border-emerald-500/50';
+        let cls = 'touch-btn px-3.5 py-1.5 rounded-lg font-semibold text-sm tabular-nums border inline-flex items-center gap-1.5 ';
+        if (active) cls += 'bg-accent text-white border-accent';
+        else if (done) cls += 'si-badge-success';
         else cls += 'bg-surface-2 text-ink-2 border-line-subtle hover:border-line-strong';
-        return `<button type="button" data-step="${i}" class="${cls}">${done ? '✓ ' : ''}${i + 1}</button>`;
+        return `<button type="button" data-step="${i}" class="${cls}">${done ? UI_ICONS.check : ''}<span>${i + 1}</span></button>`;
       }).join('');
     }
 
     function renderControls() {
       const activeStyles = {
-        flexDirection: 'bg-amber-500 text-slate-950 border-amber-300',
-        justifyContent: 'bg-accent text-white border-accent-light',
-        alignItems: 'bg-emerald-600 text-white border-emerald-400',
+        flexDirection: 'bg-status-warn text-slate-950 border-status-warn',
+        justifyContent: 'bg-accent text-white border-accent',
+        alignItems: 'bg-status-success text-white border-status-success',
       };
 
       Object.keys(FLEX_OPTIONS).forEach((prop) => {
@@ -165,7 +172,7 @@ export default {
             const active = userFlex[prop] === val;
             return `
               <button type="button" data-prop="${prop}" data-val="${val}"
-                class="touch-btn px-3 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold border-2 transition-all ${
+                class="touch-btn px-3 py-2 rounded-lg font-mono text-xs sm:text-sm font-semibold border transition-all ${
                   active ? activeStyles[prop] : 'bg-surface border-line-subtle text-ink-2 hover:border-line-strong'
                 }">
                 ${val}
@@ -200,12 +207,12 @@ export default {
         renderSteps();
         winBanner.classList.remove('hidden');
         container.querySelector('[data-action="next"]').classList.toggle('hidden', idx >= FLEX_CHALLENGES.length - 1);
-        pill.className = 'px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-500 font-extrabold text-sm';
-        pill.textContent = '✓ Alinhado!';
+        pill.className = 'px-3 py-1 rounded-md si-badge-success font-semibold text-xs sm:text-sm inline-flex items-center gap-1.5';
+        pill.innerHTML = `${UI_ICONS.check}<span>Alinhado</span>`;
       } else {
         winBanner.classList.add('hidden');
-        pill.className = 'px-4 py-1.5 rounded-full bg-surface border border-line-strong text-ink-2 font-bold text-sm';
-        pill.textContent = 'Ajuste o Flexbox...';
+        pill.className = 'px-3 py-1 rounded-md bg-surface border border-line-subtle text-ink-2 font-semibold text-xs sm:text-sm';
+        pill.textContent = 'Ajuste o Flexbox';
       }
     }
 

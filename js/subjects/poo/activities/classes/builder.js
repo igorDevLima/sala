@@ -8,8 +8,8 @@ export function mountClassesBuilder(container, ctx) {
     bucket: POO_CLASSES_BUILDER_BUCKET,
     challenges: CLASSES_BUILDER_CHALLENGES,
     badgeColorClass: 'text-accent-light',
-    stepActiveClass: 'bg-accent text-white border-accent-light',
-    chipsTitle: '🧩 Blocos de Sintaxe Python (toque para encaixar):',
-    sideTitle: 'Inspetor de Objetos & Memória Python',
+    stepActiveClass: 'bg-accent text-white border-accent',
+    chipsTitle: 'Blocos de sintaxe Python',
+    sideTitle: 'Inspetor de objetos e memória',
   });
 }

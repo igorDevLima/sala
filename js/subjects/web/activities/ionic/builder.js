@@ -1,4 +1,4 @@
-import { escapeHtml } from '../../../../core/utils.js';
+import { escapeHtml, UI_ICONS } from '../../../../core/utils.js';
 import { IONIC_BUILDER_CHALLENGES } from './data.js';
 
 export const IONIC_BUILDER_BUCKET = 'ionic.builder';
@@ -11,72 +11,72 @@ export function mountIonicBuilder(container, ctx) {
   container.innerHTML = `
     <div class="space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div data-role="steps" class="flex flex-wrap items-center gap-2"></div>
+        <div data-role="steps" class="flex flex-wrap items-center gap-1.5"></div>
         <button type="button" data-action="answer"
-          class="touch-btn px-4 py-2 rounded-xl bg-surface-2 hover:opacity-90 border border-amber-500/40 text-amber-500 font-bold text-sm flex items-center gap-2"
+          class="touch-btn si-btn si-btn-teacher"
           title="Modo Professor: preencher resposta correta">
-          Gabarito (Professor)
+          ${UI_ICONS.teacher}
+          <span>Gabarito</span>
         </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 xl:col-span-8 space-y-4">
-          <div class="bg-surface-2/70 border border-line-subtle rounded-2xl p-4">
-            <div class="flex items-center gap-2 text-accent-light font-bold text-sm uppercase tracking-wider mb-1">
-              <span data-role="badge"></span>
-            </div>
-            <h3 data-role="title" class="text-xl font-extrabold text-ink mb-1"></h3>
-            <p data-role="desc" class="text-ink-2 text-sm sm:text-base"></p>
+          <div class="si-subpanel p-4 space-y-1">
+            <div data-role="badge" class="text-xs font-semibold uppercase tracking-wider text-accent-light"></div>
+            <h3 data-role="title" class="font-display text-lg sm:text-xl font-bold text-ink"></h3>
+            <p data-role="desc" class="text-ink-2 text-sm leading-relaxed"></p>
           </div>
 
-          <div class="bg-code border-2 border-line-subtle rounded-2xl overflow-hidden shadow-inner">
-            <div class="bg-surface-2 px-4 py-2.5 border-b border-line-subtle flex items-center justify-between">
+          <div class="si-code-shell">
+            <div class="si-code-bar">
               <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                <span class="ml-2 font-mono text-xs sm:text-sm text-ink-2 font-semibold">home.page.html</span>
+                ${UI_ICONS.fileCode}
+                <span class="font-mono text-xs sm:text-sm text-slate-200 font-semibold">home.page.html</span>
               </div>
-              <span class="text-xs text-ink-muted font-medium">Toque em uma lacuna e depois na tag</span>
+              <span class="text-xs text-slate-400">Toque na lacuna e escolha a tag correspondente</span>
             </div>
-            <div data-role="code-area" class="p-4 sm:p-5 font-mono text-sm sm:text-base leading-loose text-slate-200 overflow-x-auto"></div>
+            <div data-role="code-area" class="p-4 sm:p-5 font-mono text-sm sm:text-[15px] leading-loose text-slate-200 overflow-x-auto"></div>
           </div>
 
-          <div class="bg-surface-2/60 border border-line-subtle rounded-2xl p-4">
-            <div class="text-sm font-bold text-ink-2 mb-3 flex items-center justify-between">
-              <span>🧩 Banco de Tags Ionic (toque para encaixar):</span>
-              <span class="text-xs text-ink-muted">Toque na lacuna preenchida para remover</span>
+          <div class="si-subpanel p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-ink">Banco de tags Ionic</span>
+              <span class="text-xs text-ink-muted">Toque em uma lacuna preenchida para remover</span>
             </div>
-            <div data-role="chips" class="flex flex-wrap gap-2.5"></div>
+            <div data-role="chips" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="button" data-action="check"
-              class="touch-btn flex-1 sm:flex-none px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-lg shadow-emerald-600/25">
-              ✓ Verificar Código
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" data-action="check" class="touch-btn si-btn si-btn-success si-btn-lg flex-1 sm:flex-none">
+              ${UI_ICONS.check}
+              <span>Verificar código</span>
             </button>
-            <button type="button" data-action="clear"
-              class="touch-btn px-5 py-3.5 rounded-2xl bg-surface-2 hover:opacity-90 border border-line-strong text-ink font-bold text-base">
-              ↺ Limpar
+            <button type="button" data-action="clear" class="touch-btn si-btn si-btn-secondary si-btn-lg">
+              ${UI_ICONS.reset}
+              <span>Limpar</span>
             </button>
-            <button type="button" data-action="hint"
-              class="touch-btn px-5 py-3.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-500 font-bold text-base">
-              Dica
+            <button type="button" data-action="hint" class="touch-btn si-btn si-btn-hint si-btn-lg">
+              ${UI_ICONS.hint}
+              <span>Dica</span>
             </button>
-            <button type="button" data-action="next"
-              class="hidden touch-btn px-6 py-3.5 rounded-2xl bg-accent hover:bg-accent-dark text-white font-extrabold text-base shadow-lg shadow-accent/30">
-              Próximo Desafio →
+            <button type="button" data-action="next" class="hidden touch-btn si-btn si-btn-primary si-btn-lg">
+              <span>Próximo desafio</span>
+              ${UI_ICONS.arrowRight}
             </button>
           </div>
 
-          <div data-role="hint-box" class="hidden bg-amber-500/15 border border-amber-500/40 rounded-2xl p-4 text-ink text-sm sm:text-base"></div>
-          <div data-role="feedback" class="hidden rounded-2xl p-4 border-2 text-sm sm:text-base"></div>
+          <div data-role="hint-box" class="hidden si-feedback si-feedback-warn"></div>
+          <div data-role="feedback" class="hidden si-feedback"></div>
         </div>
 
         <div class="lg:col-span-5 xl:col-span-4 flex flex-col items-center">
-          <div class="text-sm font-bold text-ink-2 mb-3 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Prévia Mobile em Tempo Real (Ionic)
+          <div class="w-full max-w-[316px] flex items-center justify-between mb-2.5 px-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Prévia móvel (Ionic)</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-status-success-ink">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+              Ao vivo
+            </span>
           </div>
           <div class="phone-frame">
             <div class="phone-notch"></div>
@@ -100,7 +100,7 @@ export function mountIonicBuilder(container, ctx) {
     el('title').textContent = ch.title;
     el('desc').textContent = ch.desc;
     el('hint-box').classList.add('hidden');
-    el('hint-box').textContent = `💡 Dica: ${ch.hint}`;
+    el('hint-box').innerHTML = `<div class="flex items-start gap-2.5"><span class="text-status-warn-ink mt-0.5">${UI_ICONS.hint}</span><div><strong>Dica:</strong> ${escapeHtml(ch.hint)}</div></div>`;
     el('feedback').classList.add('hidden');
     btnNext.classList.add('hidden');
 
@@ -114,11 +114,11 @@ export function mountIonicBuilder(container, ctx) {
     el('steps').innerHTML = IONIC_BUILDER_CHALLENGES.map((c, i) => {
       const done = ctx.state.isCompleted(IONIC_BUILDER_BUCKET, c.id);
       const active = i === currentIdx;
-      let cls = 'touch-btn px-4 py-2 rounded-xl font-bold text-sm border-2 ';
-      if (active) cls += 'bg-accent text-white border-accent-light';
-      else if (done) cls += 'bg-emerald-500/20 text-emerald-500 border-emerald-500/50';
+      let cls = 'touch-btn px-3.5 py-1.5 rounded-lg font-semibold text-sm tabular-nums border inline-flex items-center gap-1.5 ';
+      if (active) cls += 'bg-accent text-white border-accent';
+      else if (done) cls += 'si-badge-success';
       else cls += 'bg-surface-2 text-ink-2 border-line-subtle hover:border-line-strong';
-      return `<button type="button" data-step="${i}" class="${cls}">${done ? '✓ ' : ''}${i + 1}</button>`;
+      return `<button type="button" data-step="${i}" class="${cls}">${done ? UI_ICONS.check : ''}<span>${i + 1}</span></button>`;
     }).join('');
   }
 
@@ -149,10 +149,10 @@ export function mountIonicBuilder(container, ctx) {
         const used = userSlots.includes(tag);
         return `
           <button type="button" data-chip="${chipIdx}"
-            class="touch-btn px-4 py-2.5 rounded-xl font-mono font-bold text-sm sm:text-base border-2 transition-all ${
+            class="touch-btn px-3.5 py-2 rounded-lg font-mono font-semibold text-sm border transition-all ${
               used
-                ? 'bg-surface border-line-subtle text-ink-muted opacity-60'
-                : 'bg-code hover:bg-accent/25 border-accent/60 text-code-ink shadow-sm'
+                ? 'bg-surface border-line-subtle text-ink-muted opacity-55'
+                : 'bg-code hover:border-accent-light border-line-strong text-code-ink'
             }">
             ${escapeHtml(tag)}
           </button>
@@ -166,7 +166,6 @@ export function mountIonicBuilder(container, ctx) {
     el('preview').innerHTML = ch.renderPreview(userSlots);
   }
 
-  // Delegação de eventos local (zero onclick global)
   container.addEventListener('click', (e) => {
     const target = e.target.closest('button');
     if (!target || !container.contains(target)) return;
@@ -225,13 +224,13 @@ export function mountIonicBuilder(container, ctx) {
       renderCode(ch.answers.map(() => true));
       renderChips();
       renderPreview();
-      fb.className = 'rounded-2xl p-4 border-2 bg-amber-500/20 border-amber-400 text-ink font-semibold';
+      fb.className = 'si-feedback si-feedback-warn fade-in';
       fb.innerHTML = `<strong>Gabarito (Modo Professor):</strong> ${escapeHtml(ch.explanation)}`;
       fb.classList.remove('hidden');
     } else if (action === 'check') {
       if (userSlots.some((v) => v === null)) {
-        fb.className = 'rounded-2xl p-4 border-2 bg-amber-500/15 border-amber-500/50 text-ink font-semibold';
-        fb.textContent = '⚠️ Preencha todas as lacunas antes de verificar o código!';
+        fb.className = 'si-feedback si-feedback-warn fade-in';
+        fb.innerHTML = `<div class="flex items-center gap-2.5"><span class="text-status-warn-ink">${UI_ICONS.warn}</span><span>Preencha todas as lacunas antes de verificar o código.</span></div>`;
         fb.classList.remove('hidden');
         return;
       }
@@ -244,14 +243,14 @@ export function mountIonicBuilder(container, ctx) {
         ctx.state.markCompleted(IONIC_BUILDER_BUCKET, ch.id);
         ctx.notifyProgress();
         renderSteps();
-        fb.className = 'rounded-2xl p-4 border-2 bg-emerald-500/20 border-emerald-400 text-ink font-semibold';
-        fb.innerHTML = `🎉 <strong>Código 100% correto!</strong> ${escapeHtml(ch.explanation)}`;
+        fb.className = 'si-feedback si-feedback-success fade-in';
+        fb.innerHTML = `<div class="flex items-start gap-2.5"><span class="text-status-success-ink mt-0.5">${UI_ICONS.check}</span><div><strong>Código correto!</strong> ${escapeHtml(ch.explanation)}</div></div>`;
         fb.classList.remove('hidden');
         if (currentIdx < IONIC_BUILDER_CHALLENGES.length - 1) btnNext.classList.remove('hidden');
       } else {
         const wrongCount = results.filter((r) => !r).length;
-        fb.className = 'rounded-2xl p-4 border-2 bg-rose-500/20 border-rose-400 text-ink font-semibold';
-        fb.textContent = `❌ Quase lá! Há ${wrongCount} lacuna(s) marcada(s) em vermelho. Toque na lacuna para remover e tente outra tag.`;
+        fb.className = 'si-feedback si-feedback-error fade-in';
+        fb.innerHTML = `<div class="flex items-start gap-2.5"><span class="text-status-error-ink mt-0.5">${UI_ICONS.error}</span><div>Há <strong>${wrongCount}</strong> lacuna(s) incorreta(s) destacada(s) em vermelho. Toque nela para remover e tentar outra tag.</div></div>`;
         fb.classList.remove('hidden');
       }
     }

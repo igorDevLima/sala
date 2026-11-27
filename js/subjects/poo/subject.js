@@ -6,6 +6,7 @@ import polimorfismoActivity from './activities/polimorfismo/index.js';
 export default {
   id: 'poo',
   name: 'Linguagem de Programação Orientada a Objetos',
+  shortName: 'Programação Orientada a Objetos',
   hidden: false,
   icon: `<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
     <path stroke-linecap="round" stroke-linejoin="round"

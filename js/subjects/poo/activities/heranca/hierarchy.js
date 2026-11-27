@@ -7,9 +7,9 @@ export function mountHerancaHierarchy(container, ctx) {
   mountPythonSlotBuilder(container, ctx, {
     bucket: POO_HERANCA_BUILDER_BUCKET,
     challenges: HERANCA_BUILDER_CHALLENGES,
-    badgeColorClass: 'text-amber-500',
-    stepActiveClass: 'bg-amber-600 text-white border-amber-400',
-    chipsTitle: '🧩 Blocos de Herança & super() (toque para encaixar):',
-    sideTitle: 'Árvore de Herança & Terminal Python',
+    badgeColorClass: 'text-status-warn-ink',
+    stepActiveClass: 'bg-status-warn text-slate-950 border-status-warn',
+    chipsTitle: 'Blocos de herança e super()',
+    sideTitle: 'Árvore de herança e terminal Python',
   });
 }
