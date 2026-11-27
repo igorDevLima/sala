@@ -1,0 +1,34 @@
+/* ============================================================================
+   TOKENS BASE (Tema padrão: Dark)
+   Valores RGB separados por espaço para suportar modificadores de opacidade
+   no Tailwind (ex: bg-surface/90, border-accent/40).
+   ============================================================================ */
+:root {
+  --bg-app: 11 17 32;            /* #0b1120 */
+  --bg-surface: 15 23 42;        /* #0f172a */
+  --bg-surface-2: 30 41 59;      /* #1e293b */
+  --bg-code: 2 6 23;             /* #020617 */
+
+  --border-subtle: 51 65 85;     /* #334155 */
+  --border-strong: 71 85 105;    /* #475569 */
+
+  --text-primary: 248 250 252;   /* #f8fafc */
+  --text-secondary: 203 213 225; /* #cbd5e1 */
+  --text-muted: 148 163 184;     /* #94a3b8 */
+
+  --accent: 56 128 255;          /* #3880ff */
+  --accent-light: 92 154 255;    /* #5c9aff */
+  --accent-dark: 37 99 235;      /* #2563eb */
+
+  --code-accent: 125 211 252;    /* #7dd3fc */
+
+  --slot-bg: rgba(30, 41, 59, 0.9);
+  --slot-border: #64748b;
+  --slot-text: #94a3b8;
+  --slot-filled-bg: #1e3a8a;
+  --slot-filled-text: #e0f2fe;
+
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #334155;
+  --scrollbar-thumb-hover: #475569;
+}
