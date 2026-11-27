@@ -8,7 +8,7 @@ import { SUBJECTS } from './subjects/index.js';
 function applyFontState({ silent = false } = {}) {
   document.documentElement.classList.toggle('font-large', appState.fontLarge);
   const label = document.getElementById('font-toggle-label');
-  if (label) label.textContent = appState.fontLarge ? 'Fonte: Grande' : 'Fonte: Normal';
+  if (label) label.textContent = appState.fontLarge ? 'Grande' : 'Normal';
   if (!silent) {
     showToast(appState.fontLarge ? 'Modo Projeção ativado (Fonte Grande)' : 'Tamanho de fonte Normal restaurado');
   }
@@ -32,12 +32,10 @@ function toggleHeader() {
   const panel = document.getElementById('header-panel');
   const btn = document.getElementById('btn-toggle-header');
   const chevron = document.getElementById('header-chevron');
-  const label = document.getElementById('header-toggle-label');
 
   const isHidden = panel.classList.toggle('hidden');
   btn.setAttribute('aria-expanded', String(!isHidden));
   chevron.classList.toggle('rotate-180', !isHidden);
-  label.textContent = isHidden ? 'Mostrar menu' : 'Esconder menu';
 }
 
 function bindGlobalControls() {

@@ -39,7 +39,7 @@ export function applyTheme(themeId, { silent = false } = {}) {
   const iconEl = document.getElementById('theme-toggle-icon');
   const labelEl = document.getElementById('theme-toggle-label');
   if (iconEl) iconEl.textContent = theme.icon;
-  if (labelEl) labelEl.textContent = `Tema: ${theme.label}`;
+  if (labelEl) labelEl.textContent = `${theme.label}`;
 
   if (!silent) {
     showToast(`Tema alterado para ${theme.label}`);
